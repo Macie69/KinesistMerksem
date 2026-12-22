@@ -15,19 +15,12 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     
-    <!-- Preconnect for better performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
     <!-- Preload critical resources -->
-    <link rel="preload" href="/css/styles.css" as="style">
-    <link rel="preload" href="/img/logo.svg" as="image">
-    
-    <!-- Fonts - loaded with display=swap for better performance -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/css/styles.css?v=6" as="style">
+    <link rel="preload" href="/css/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- Main stylesheet -->
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/styles.css?v=6">
     
     <!-- Critical CSS for above-the-fold content (inline for faster rendering) -->
     <style>
@@ -127,12 +120,11 @@
                 <p>Chcesz, abyśmy usunęli zapytanie wcześniej? Napisz do nas e-mail.</p>
 
                 <h2>Kto ma dostęp do danych?</h2>
-                <p>Nigdy nie sprzedajemy Twoich danych. Tylko te firmy przetwarzają dane, aby strona mogła działać:</p>
+                <p>Nigdy nie sprzedajemy Twoich danych. Tylko ta firma przetwarza dane, aby strona mogła działać:</p>
                 <ul>
                 <li><strong>Hostinger</strong> obsługuje serwer i skrzynkę pocztową oraz prowadzi dzienniki techniczne, w których mogą znajdować się adresy IP. Hostinger działa na podstawie umowy powierzenia przetwarzania danych.</li>
-                <li><strong>Google</strong> dostarcza czcionkę strony (Google Fonts). Twoja przeglądarka pobiera ją od Google, które otrzymuje przy tym Twój adres IP. Treść zapytania nie trafia w ten sposób do Google.</li>
                 </ul>
-                <p>Firmy te mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym. Obowiązują wtedy standardowe klauzule umowne Komisji Europejskiej lub inne uznane prawnie zabezpieczenia.</p>
+                <p>Hostinger może przetwarzać dane poza Europejskim Obszarem Gospodarczym. Obowiązują wtedy standardowe klauzule umowne Komisji Europejskiej lub inne uznane prawnie zabezpieczenia.</p>
                 <p>Jeśli klikniesz link do Google Maps, Apple Maps lub Waze, obowiązuje polityka prywatności danej firmy.</p>
 
                 <h2>Pliki cookie</h2>
@@ -175,7 +167,7 @@
                 
                 <nav class="footer-nav">
                     <div class="footer-nav-col">
-                        <h4>Nawigacja</h4>
+                        <h3>Nawigacja</h3>
                         <ul>
                             <li><a href="/pl/#diensten">Zabiegi</a></li>
                             <li><a href="/pl/#over">O mnie</a></li>
@@ -184,7 +176,7 @@
                         </ul>
                     </div>
                     <div class="footer-nav-col">
-                        <h4>Zabiegi</h4>
+                        <h3>Zabiegi</h3>
                         <ul>
                             <li><a href="/pl/#diensten">Mięśniowo-szkieletowa</a></li>
                             <li><a href="/pl/#diensten">Rehabilitacja</a></li>
@@ -193,7 +185,7 @@
                         </ul>
                     </div>
                     <div class="footer-nav-col">
-                        <h4>Kontakt</h4>
+                        <h3>Kontakt</h3>
                         <ul>
                             <li>Laarsebaan 44</li>
                             <li>2170 Antwerpen</li>
@@ -214,6 +206,6 @@
         </div>
     </footer>
 
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=5"></script>
 </body>
 </html>

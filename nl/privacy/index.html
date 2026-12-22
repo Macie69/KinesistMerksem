@@ -15,19 +15,12 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     
-    <!-- Preconnect for better performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
     <!-- Preload critical resources -->
-    <link rel="preload" href="/css/styles.css" as="style">
-    <link rel="preload" href="/img/logo.svg" as="image">
-    
-    <!-- Fonts - loaded with display=swap for better performance -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/css/styles.css?v=6" as="style">
+    <link rel="preload" href="/css/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     
     <!-- Main stylesheet -->
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/styles.css?v=6">
     
     <!-- Critical CSS for above-the-fold content (inline for faster rendering) -->
     <style>
@@ -127,12 +120,11 @@
                 <p>Wilt u dat we uw aanvraag vroeger wissen? Stuur ons een e-mail.</p>
 
                 <h2>Wie krijgt uw gegevens te zien?</h2>
-                <p>We verkopen uw gegevens nooit. Alleen deze bedrijven verwerken gegevens om de website te laten werken:</p>
+                <p>We verkopen uw gegevens nooit. Alleen dit bedrijf verwerkt gegevens om de website te laten werken:</p>
                 <ul>
                 <li><strong>Hostinger</strong> beheert de server en de mailbox en houdt technische logbestanden bij, waarin IP-adressen kunnen staan. Hostinger werkt volgens een verwerkersovereenkomst.</li>
-                <li><strong>Google</strong> levert het lettertype van de website (Google Fonts). Uw browser haalt dat op bij Google, dat daarbij uw IP-adres ontvangt. Uw aanvraag krijgt Google niet via het lettertype.</li>
                 </ul>
-                <p>Deze bedrijven kunnen gegevens buiten de Europese Economische Ruimte verwerken. Dan gelden de standaardcontractbepalingen van de Europese Commissie of een ander wettelijk erkend kader.</p>
+                <p>Hostinger kan gegevens buiten de Europese Economische Ruimte verwerken. Dan gelden de standaardcontractbepalingen van de Europese Commissie of een ander wettelijk erkend kader.</p>
                 <p>Klikt u op een link naar Google Maps, Apple Maps of Waze, dan geldt de privacyverklaring van dat bedrijf.</p>
 
                 <h2>Cookies</h2>
@@ -175,7 +167,7 @@
                 
                 <nav class="footer-nav">
                     <div class="footer-nav-col">
-                        <h4>Navigatie</h4>
+                        <h3>Navigatie</h3>
                         <ul>
                             <li><a href="/nl/#diensten">Behandelingen</a></li>
                             <li><a href="/nl/#over">Over mij</a></li>
@@ -184,7 +176,7 @@
                         </ul>
                     </div>
                     <div class="footer-nav-col">
-                        <h4>Behandelingen</h4>
+                        <h3>Behandelingen</h3>
                         <ul>
                             <li><a href="/nl/#diensten">Musculoskeletaal</a></li>
                             <li><a href="/nl/#diensten">Revalidatie</a></li>
@@ -193,7 +185,7 @@
                         </ul>
                     </div>
                     <div class="footer-nav-col">
-                        <h4>Contact</h4>
+                        <h3>Contact</h3>
                         <ul>
                             <li>Laarsebaan 44</li>
                             <li>2170 Antwerpen</li>
@@ -214,6 +206,6 @@
         </div>
     </footer>
 
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=5"></script>
 </body>
 </html>

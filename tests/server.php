@@ -148,7 +148,7 @@ register_shutdown_function(static function () use ($kopie): void {
 });
 
 mkdir($kopie . '/data', 0750, true);
-foreach (['api', 'beheer', 'css', 'js', 'img', 'nl', 'pl', '.devcontainer', 'index.html', 'favicon.ico', '.htaccess', 'README.md'] as $deel) {
+foreach (['api', 'beheer', 'css', 'js', 'img', 'nl', 'pl', '.devcontainer', 'index.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', '.htaccess', 'README.md'] as $deel) {
     exec('cp -r ' . escapeshellarg("$bron/$deel") . ' ' . escapeshellarg("$kopie/$deel"), $_, $code);
     if ($code !== 0) {
         exit("Kon $deel niet kopiëren.\n");
@@ -241,6 +241,48 @@ test('NL en PL hebben evenveel behandelingen en formuliervelden', $tel('/nl/', $
 $keuzes = static fn(string $pad): array => array_map(static fn($a) => $a->value, iterator_to_array($docs[$pad]->query('//select[@id="service"]/option/@value')));
 $diensten = array_map(static fn($a) => $a->value, iterator_to_array($docs['/nl/']->query($kaarten . '/@data-service')));
 test('Elke behandelkaart bestaat ook als keuze in het formulier', array_diff($diensten, $keuzes('/nl/')) === [] && $keuzes('/nl/') === $keuzes('/pl/'));
+$bedragen = static fn(string $pad): array => array_map(static fn($n) => $n->textContent, iterator_to_array($docs[$pad]->query('//section[@id="eerste-afspraak"]//dd')));
+test('Blok "Uw eerste afspraak": NL en PL tonen dezelfde bedragen en evenveel vragen', count($bedragen('/nl/')) === 2
+    && $bedragen('/nl/') === $bedragen('/pl/') && $tel('/nl/', '//details') > 0 && $tel('/nl/', '//details') === $tel('/pl/', '//details'));
+if (date('Y') !== '2026') {
+    $letop[] = 'Kijk na of het remgeld (€ 6,25 en € 2,50) dit jaar nog klopt op riziv.fgov.be, en zet daarna het jaar in tests/server.php op ' . date('Y') . '.';
+}
+
+kop('Vindbaar in Google');
+$lokaal = static fn(string $url): string => (string) preg_replace('#^https://kinesistmerksem\.com#', '', $url);
+foreach (['/nl/', '/pl/'] as $pad) {
+    $x = $docs[$pad];
+    $titel = mb_strlen($x->evaluate('string(//title)'));
+    $oms = mb_strlen($x->evaluate('string(//meta[@name="description"]/@content)'));
+    test("$pad titel en omschrijving passen in Google, Merksem staat in de titel en de h1", $titel <= 60 && $oms >= 70 && $oms <= 165
+        && str_contains($x->evaluate('string(//title)'), 'Merksem') && str_contains($x->evaluate('string(//h1)'), 'Merksem'), "titel $titel, omschrijving $oms");
+    $foto = $lokaal($x->evaluate('string(//meta[@property="og:image"]/@content)'));
+    test("$pad heeft een voorbeeldfoto voor WhatsApp en Facebook", $foto !== '' && is_file($bron . $foto), $foto);
+    // De gegevens voor Google moeten hetzelfde zeggen als de pagina zelf
+    $data = json_decode($x->evaluate('string(//script[@type="application/ld+json"])'), true);
+    $zaak = $data['@graph'][0] ?? [];
+    $tekst = (string) preg_replace('/\s+/', ' ', $x->evaluate('string(//main)'));
+    $uren = [];
+    foreach ($x->query('//*[@class="hours-row"]') as $rij) {
+        $uren[] = preg_match('/9:00 – (\d+:\d+)/u', $rij->textContent, $m) ? $m[1] : 'dicht';
+    }
+    $dagen = array_fill_keys(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'dicht'); // zaterdag = regel "Weekend"
+    foreach ($zaak['openingHoursSpecification'] ?? [] as $blok) {
+        foreach ((array) $blok['dayOfWeek'] as $dag) {
+            $dagen[$dag] = $blok['closes'];
+        }
+    }
+    test("$pad openingsuren, adres en telefoon voor Google kloppen met de pagina", $uren === array_values($dagen)
+        && str_contains($tekst, $zaak['address']['streetAddress'] ?? '?') && $x->query('//a[@href="tel:' . ($zaak['telephone'] ?? '?') . '"]')->length > 0, implode(' ', $uren));
+}
+$kaart = new DOMDocument();
+$geldig = @$kaart->loadXML(vraag('/sitemap.xml')['body']);
+$urls = array_map(static fn($n) => $lokaal($n->textContent), $geldig ? iterator_to_array($kaart->getElementsByTagName('loc')) : []);
+test('De sitemap bevat precies alle pagina\'s', $urls !== [] && array_diff(array_keys($docs), $urls) === [] && array_diff($urls, array_keys($docs)) === [], implode(' ', $urls));
+$robots = vraag('/robots.txt')['body'];
+test('robots.txt laat zoekmachines toe en noemt de sitemap', str_contains($robots, 'Sitemap: https://kinesistmerksem.com/sitemap.xml') && !preg_match('#^Disallow: /\s*$#m', $robots));
+$extern = array_filter(array_keys($docs), static fn($pad) => preg_match('#(googleapis|gstatic)\.com#', vraag($pad)['body']));
+test('Geen lettertypes van Google (de privacyverklaring noemt Google niet meer)', $extern === [], implode(' ', $extern));
 
 kop('Doorverwijzen');
 $naar = static fn(string $pad, array $h = []): string => vraag($pad, null, $h)['headers']['location'] ?? '';

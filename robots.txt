@@ -1,0 +1,6 @@
+# Alle zoekmachines en AI-assistenten mogen de site lezen
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://kinesistmerksem.com/sitemap.xml

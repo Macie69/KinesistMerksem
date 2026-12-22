@@ -109,8 +109,10 @@
             if (target) {
                 e.preventDefault();
                 
-                const headerHeight = header ? header.offsetHeight : 0;
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                // "Maak een afspraak" vult op pc het hele scherm; de ruimte voor het menu zit daar al in
+                const vol = target.id === 'contact';
+                const headerHeight = header && !vol ? header.offsetHeight + 20 : 0;
+                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
                 
                 window.scrollTo({
                     top: targetPosition,
@@ -204,11 +206,10 @@
                 if (data.ok) {
                     const address = data.mail ? email.value.trim() : '';
                     submitBtn.innerHTML = originalText;
-                    flyAway(function() {
-                        contactForm.reset();
-                        if (tsField) tsField.value = Date.now();
-                        showSent(data.message || formText.success, address);
-                    });
+                    contactForm.reset();
+                    if (tsField) tsField.value = Date.now();
+                    showSent(data.message || formText.success, address);
+                    document.dispatchEvent(new Event('aanvraag-verstuurd'));   // het skelet zwaait (js/skelet.js)
                 } else {
                     showFormMessage(data.message || formText.error, 'error');
                 }
@@ -221,128 +222,6 @@
                 submitBtn.disabled = false;
             });
         });
-    }
-
-    // --------------------------------------------------------------------------
-    // Na het versturen: het formulier vouwt zich op, gaat in een envelop en vliegt weg
-    // --------------------------------------------------------------------------
-    const DROP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2C10.8 6 5.8 10.9 5.8 15.2a6.2 6.2 0 0 0 12.4 0C18.2 10.9 13.2 6 12 3.2Z" fill="currentColor"/></svg>';
-
-    function flyAway(done) {
-        if (!contactForm.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            done();
-            return;
-        }
-        // Het formulier moet in beeld staan, ook op een klein scherm
-        const seen = contactForm.getBoundingClientRect();
-        const middle = seen.top + seen.height / 2;
-        const offCentre = Math.abs(middle - window.innerHeight / 2) > window.innerHeight * 0.18;
-        if (offCentre) contactForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (document.activeElement) document.activeElement.blur();
-        setTimeout(function() { playEnvelope(done); }, offCentre ? 550 : 0);
-    }
-
-    function playEnvelope(done) {
-        const box = contactForm.getBoundingClientRect();
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        const width = Math.min(320, vw * 0.74);
-        const height = width * 0.62;
-        const third = box.height / 3;
-
-        const layer = document.createElement('div');
-        layer.className = 'mail-fly';
-        layer.setAttribute('aria-hidden', 'true');
-        layer.innerHTML = '<div class="mail-drops">' + ('<i>' + DROP + '</i>').repeat(4) + '</div>' +
-            '<div class="mail-env"><div class="mail-back"></div><div class="mail-flap"></div>' +
-            '<div class="mail-paper"></div><div class="mail-front"></div><div class="mail-seal">' + DROP + '</div></div>';
-
-        // Drie stroken papier met elk een deel van het ingevulde formulier
-        const paper = layer.querySelector('.mail-paper');
-        const strips = [0, 1, 2].map(function(i) {
-            const strip = document.createElement('div');
-            const front = document.createElement('div');
-            const back = document.createElement('div');
-            const copy = contactForm.cloneNode(true);
-            strip.className = 'mail-strip';
-            front.className = 'mail-side';
-            back.className = 'mail-side mail-reverse';
-            copy.inert = true;
-            copy.querySelectorAll('[id]').forEach(function(el) { el.removeAttribute('id'); });
-            copy.removeAttribute('id');
-            copy.querySelectorAll('select').forEach(function(el) { el.selectedIndex = contactForm.querySelector('select').selectedIndex; });
-            Object.assign(copy.style, { width: box.width + 'px', height: box.height + 'px', top: -third * i + 'px' });
-            Object.assign(strip.style, { height: third + 'px', top: third * i + 'px', transformOrigin: i === 0 ? '50% 100%' : '50% 0' });
-            front.appendChild(copy);
-            strip.append(front, back);
-            paper.appendChild(strip);
-            return strip;
-        });
-
-        const env = layer.querySelector('.mail-env');
-        const centreX = box.left + box.width / 2;
-        const centreY = Math.min(Math.max(box.top + box.height / 2, height), vh - height);
-        Object.assign(env.style, { width: width + 'px', height: height + 'px', left: centreX - width / 2 + 'px', top: centreY - height / 2 + 'px' });
-        const paperTop = box.top - (centreY - height / 2);
-        Object.assign(paper.style, { width: box.width + 'px', height: box.height + 'px', left: (width - box.width) / 2 + 'px', top: paperTop + 'px' });
-        document.body.appendChild(layer);
-        contactForm.style.minHeight = box.height + 'px';
-        contactForm.classList.add('is-away');
-
-        const move = function(el, frames, delay, duration, easing) {
-            return el.animate(frames, { delay: delay, duration: duration, easing: easing || 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'both' });
-        };
-        const find = function(name) { return layer.querySelector('.mail-' + name); };
-
-        // 1. Vouwen: bovenkant naar voren, onderkant eroverheen
-        strips[0].style.zIndex = 2;
-        strips[2].style.zIndex = 3;
-        move(strips[0], [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-179.5deg) translateZ(-1px)' }], 60, 560);
-        move(strips[2], [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(179deg) translateZ(-2px)' }], 330, 560);
-
-        // 2. De brief wordt klein en zakt in de envelop
-        const scaleX = width * 0.88 / box.width;
-        const scaleY = Math.min(scaleX, height * 0.8 / third);
-        const shift = function(y) {
-            return 'translateY(' + (y - paperTop - box.height / 2) + 'px) scale(' + scaleX + ', ' + scaleY + ')';
-        };
-        move(paper, [
-            { transform: 'none', easing: 'cubic-bezier(0.45, 0, 0.2, 1)' },
-            { transform: shift(-height * 0.34), offset: 0.5, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' },
-            { transform: shift(height * 0.54), offset: 1 }
-        ], 780, 1050);
-        ['back', 'front', 'flap'].forEach(function(name) {
-            const flip = name === 'flap' ? ' scaleY(-1)' : '';
-            move(find(name), [{ opacity: 0, transform: 'translateY(70px)' + flip }, { opacity: 1, transform: 'translateY(0)' + flip }], 820, 460, 'cubic-bezier(0.22, 1, 0.36, 1)');
-        });
-
-        // 3. Klep dicht en zegel erop
-        const flap = find('flap');
-        setTimeout(function() {
-            flap.style.zIndex = 5;
-            move(flap, [{ transform: 'scaleY(-1)', backgroundColor: '#C99792' }, { transform: 'scaleY(0)', backgroundColor: '#C99792', offset: 0.45 }, { transform: 'scaleY(0)', backgroundColor: '#E9C6BB', offset: 0.46 }, { transform: 'scaleY(1)', backgroundColor: '#E9C6BB' }], 0, 340);
-        }, 1800);
-        move(find('seal'), [{ opacity: 0, transform: 'scale(2.1)' }, { opacity: 1, transform: 'scale(0.88)', offset: 0.6 }, { opacity: 1, transform: 'scale(1)' }], 2110, 300);
-
-        // 4. Even aanzetten en dan met een boog het scherm uit, met een spoor van druppels
-        const outX = Math.max(vw - centreX, vw * 0.3) + width * 0.4;
-        const outY = -(centreY + height);
-        const path = [
-            { transform: 'translate(0, 0) rotate(0deg) scale(1)', easing: 'ease-in-out' },
-            { transform: 'translate(-26px, 18px) rotate(-7deg) scale(0.97)', offset: 0.2, easing: 'cubic-bezier(0.5, 0, 0.8, 0.6)' },
-            { transform: 'translate(' + outX * 0.22 + 'px, ' + outY * 0.2 + 'px) rotate(5deg) scale(0.86)', offset: 0.55, easing: 'linear' },
-            { transform: 'translate(' + outX * 0.52 + 'px, ' + outY * 0.58 + 'px) rotate(13deg) scale(0.68)', offset: 0.78, easing: 'cubic-bezier(0.3, 0.4, 0.8, 1)' },
-            { transform: 'translate(' + outX * 0.85 + 'px, ' + outY * 1.08 + 'px) rotate(20deg) scale(0.5)' }
-        ];
-        move(env, path, 2440, 1150, 'linear');
-        layer.querySelectorAll('.mail-drops i').forEach(function(drop, i) {
-            Object.assign(drop.style, { left: centreX - 9 + 'px', top: centreY - 9 + 'px' });
-            move(drop, path, 2440 + 110 * (i + 1), 1150, 'linear');
-            move(drop, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 0.85 - i * 0.17, offset: 0.55 }, { opacity: 0 }], 2440 + 110 * (i + 1), 1150, 'linear');
-        });
-
-        setTimeout(done, 3320);
-        setTimeout(function() { layer.remove(); }, 4200);
     }
 
     function showSent(message, address) {
@@ -366,7 +245,7 @@
         again.addEventListener('click', function() {
             panel.remove();
             contactForm.classList.remove('is-away');
-            contactForm.style.minHeight = '';
+            document.dispatchEvent(new Event('aanvraag-opnieuw'));
             document.getElementById('name').focus();
         });
         contactForm.classList.add('is-away');
@@ -450,7 +329,7 @@
     // Preload Images
     // ==========================================================================
     function preloadCriticalImages() {
-        const criticalImages = document.querySelectorAll('.hero-image, .service-image img');
+        const criticalImages = document.querySelectorAll('.hero-image');
         
         criticalImages.forEach(img => {
             if (img.loading === 'lazy') {
@@ -798,32 +677,31 @@
             part('[data-step="1"] span').textContent = next.querySelector('.service-title').textContent;
         };
 
-        // Beginstand: het venster ligt precies op de foto van de kaart
+        const frame = part('.treatment-frame');
+        const body = part('.treatment-body');
+
+        // Beginstand: de foto van het venster ligt precies op de foto van de kaart, de tekst zit er nog achter
         const cardFrame = function(card) {
             const image = card.querySelector('.service-image').getBoundingClientRect();
             if (image.bottom < 0 || image.top > window.innerHeight) return null;
             const box = treatment.getBoundingClientRect();
-            const scale = image.width / photo.offsetWidth;
-            const right = Math.max(0, box.width - photo.offsetWidth);
-            const bottom = Math.max(0, box.height - card.offsetHeight / scale);
-            return {
-                transform: 'translate(' + (image.left - box.left) + 'px, ' + (image.top - box.top) + 'px) scale(' + scale + ')',
-                clipPath: 'inset(0px ' + right + 'px ' + bottom + 'px 0px round 24px)'
-            };
+            return 'translate(' + (image.left - box.left) + 'px, ' + (image.top - box.top) + 'px) scale(' + image.width / photo.offsetWidth + ')';
         };
-        const openFrame = { transform: 'none', clipPath: 'inset(-120px -120px -120px -120px round 30px)' };
+        const HIDDEN_BODY = 'translateX(-101%)';
 
         // Titel, tekst, knoppen en lijst komen na elkaar zacht binnen
         const revealContent = function(from, wait) {
-            if (calm.matches) return;
+            const moves = [];
+            if (calm.matches) return moves;
             const move = function(row, order) {
-                row.animate([
-                    { opacity: 0, transform: 'translateX(' + from + 'px)' },
+                moves.push(row.animate([
+                    { opacity: 0.01, transform: 'translateX(' + from + 'px)' },
                     { opacity: 1, transform: 'none' }
-                ], { duration: 520, delay: wait + order * 55, easing: EASE, fill: 'backwards' });
+                ], { duration: 520, delay: wait + order * 55, easing: EASE, fill: 'backwards' }));
             };
             treatment.querySelectorAll('.treatment-body > *').forEach(move);
             treatment.querySelectorAll('.treatment-for h3, .treatment-for li').forEach(function(row, i) { move(row, i + 1.5); });
+            return moves;
         };
 
         const stopAnimations = function() {
@@ -833,20 +711,35 @@
         const openTreatment = function(index) {
             if (treatment.open) return;
             fillTreatment(index);
-            const bar = window.innerWidth - document.documentElement.clientWidth;
-            document.documentElement.style.overflow = 'hidden';
-            if (bar) document.body.style.paddingRight = bar + 'px';
             treatment.classList.remove('is-closing');
+            treatment.classList.toggle('is-waiting', !calm.matches);
             treatment.showModal();
-            treatment.scrollTop = 0;
-            part('.treatment-body').scrollTop = 0;
+            body.scrollTop = 0;
             if (calm.matches) return;
             const start = cardFrame(treatmentCards[index]);
-            if (start) {
-                treatment.animate([start, openFrame], { duration: 620, easing: EASE });
-                treatment.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 80 });
-            }
-            revealContent(36, 170);
+            const timing = { duration: 620, easing: EASE, fill: 'backwards' };
+            const moves = [
+                treatment.animate([{ opacity: 0.01 }, { opacity: 1 }], { duration: 420, delay: start ? 200 : 0, fill: 'backwards', pseudoElement: '::before' }),
+                part('[data-close]').animate([{ opacity: 0.01 }, { opacity: 1 }], { duration: 260, delay: 360, fill: 'backwards' })
+            ].concat(revealContent(36, 170));
+            if (start) moves.push(
+                frame.animate([{ transform: start }, { transform: 'none' }], timing),
+                body.animate([{ transform: HIDDEN_BODY }, { transform: 'none' }], timing)
+            );
+            // Alles staat even stil in de beginstand, precies op de kaart. Zo pakt de browser de foto uit en tekent hij elke
+            // laag alvast één keer (daarom 0.01 en geen 0: onzichtbare lagen slaat hij over). Anders hapert het begin.
+            moves.forEach(function(move) { move.pause(); });
+            const ready = part('.treatment-photo img').decode().catch(function() {});
+            const limit = new Promise(function(resolve) { setTimeout(resolve, 150); });
+            Promise.race([ready, limit]).then(function() {
+                let frames = 2;
+                requestAnimationFrame(function wait() {
+                    if (frames--) { requestAnimationFrame(wait); return; }
+                    treatment.classList.remove('is-waiting');
+                    if (!treatment.open || closing) return;
+                    moves.forEach(function(move) { move.play(); });
+                });
+            });
         };
 
         const closeTreatment = function(done) {
@@ -855,10 +748,8 @@
             const card = treatmentCards[current];
             const finish = function() {
                 treatment.close();
-                treatment.classList.remove('is-closing');
+                treatment.classList.remove('is-closing', 'is-waiting');
                 stopAnimations();
-                document.documentElement.style.overflow = '';
-                document.body.style.paddingRight = '';
                 closing = false;
                 if (done) done();
                 else card.querySelector('.service-flip-btn').focus({ preventScroll: true });
@@ -867,11 +758,28 @@
             treatment.classList.add('is-closing');
             const end = done ? null : cardFrame(card);
             const options = { duration: end ? 360 : 240, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' };
-            treatment.animate(end
-                ? [Object.assign({ opacity: 1 }, openFrame), { opacity: 1, offset: 0.7 }, Object.assign({ opacity: 0 }, end)]
-                : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.97)' }], options);
+            treatment.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards', pseudoElement: '::before' });
+            if (end) {
+                part('[data-close]').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, fill: 'forwards' });
+                body.animate([{ transform: 'none' }, { transform: HIDDEN_BODY }], options);
+                frame.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, offset: 0.7 }, { opacity: 0, transform: end }], options);
+            } else {
+                frame.animate([{ opacity: 1 }, { opacity: 0 }], options);
+            }
             setTimeout(finish, options.duration);
         };
+
+        // De pagina erachter blijft staan, zonder de scrollbalk weg te halen (dan zou alles verspringen)
+        const bodyScrolls = function() { return body.scrollHeight > body.clientHeight; };
+        ['wheel', 'touchmove'].forEach(function(type) {
+            treatment.addEventListener(type, function(e) {
+                if (!(bodyScrolls() && body.contains(e.target))) e.preventDefault();
+            }, { passive: false });
+        });
+        treatment.addEventListener('keydown', function(e) {
+            const scrollKey = ['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].indexOf(e.key) !== -1;
+            if ((scrollKey && !bodyScrolls()) || (e.key === ' ' && !e.target.closest('button'))) e.preventDefault();
+        });
 
         treatmentCards.forEach(function(card, index) {
             card.querySelector('.service-front').addEventListener('click', function() { if (usesWindow()) openTreatment(index); });

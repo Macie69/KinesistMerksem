@@ -93,7 +93,7 @@ async function testTaal(taal) {
     try {
         regels.push(`\n${taal.toUpperCase()} op pc`);
         await b.open(pad, 1440, 900);
-        await test('Alle foto\'s laden', () => b.js(`$$('img').forEach((i) => { i.loading = 'eager'; }); await tot(() => $$('img').every((i) => i.complete)); const stuk = $$('img').filter((i) => i.getAttribute('src') !== 'data:,' && !i.naturalWidth).map((i) => i.src); return stuk.length ? stuk : true`));
+        await test('Alle foto\'s laden', () => b.js(`$$('img').forEach((i) => { i.loading = 'eager'; }); await tot(() => $$('img').every((i) => i.complete)); const stuk = $$('img').filter((i) => i.getAttribute('src') && i.getAttribute('src') !== 'data:,' && !i.naturalWidth).map((i) => i.src); return stuk.length ? stuk : true`));
         await test('Pagina past in het scherm', () => b.js(`return document.documentElement.scrollWidth <= 1440`));
         await test('Elke behandeling opent met de juiste tekst en sluit weer', () => b.js(`
             const d = $('#treatment'), fouten = [];
@@ -115,28 +115,30 @@ async function testTaal(taal) {
         await test('"Afspraak maken" vult de behandeling in', () => b.js(`
             const k = $$('.service-card')[2]; $('.service-flip-btn', k).click(); await tot(() => $('#treatment').open); await wacht(700);
             $('.treatment-book').click(); return tot(() => $('#service').value === k.dataset.service && $('#contact').getBoundingClientRect().top < innerHeight, 3000)`));
-        await test('Het regent achter het formulier', async () => {
-            // Twee beelden van de linkerrand van het scherm: daar beweegt alleen de regen
-            const klaar = await b.js(`$('#contact').scrollIntoView(); const k = await tot(() => $('.fx-rain')?.classList.contains('is-ready'), 10000); await wacht(1200); return k`);
-            if (!klaar) return 'de regen start niet';
-            const een = await b.beeld(0, 200, 110, 500); await wacht(500);
-            return een !== await b.beeld(0, 200, 110, 500) || 'het beeld staat stil';
-        });
+        await test('Skelet naast het formulier: pijltje wisselt de kledij, ook in het formulier', () => b.js(`$('#contact').scrollIntoView();
+            if (!await tot(() => $('.sk-toneel') && !$('.sk-toneel').classList.contains('laadt'), 15000)) return 'het skelet laadt niet';
+            const fouten = [];
+            for (const s of ['hoed', 'bril', 'boven', 'broek', 'schoen']) {
+                const naam = () => $('[data-waarde=' + s + ']').textContent, veld = () => $('#contactForm [name=skelet]').value, was = [naam(), veld()];
+                $('[data-soort=' + s + '][data-stap="1"]').click();
+                if (!await tot(() => naam() !== was[0] && veld() !== was[1], 3000)) fouten.push(s);
+            }
+            return fouten.length ? fouten : true`));
 
         regels.push(`\n${taal.toUpperCase()} formulier`);
-        await test('Een leeg formulier wordt niet verstuurd', () => b.js(`${nep({ ok: true })} $('#contactForm').reset(); ${verstuur} await wacht(300); return window.__post.length === 0 && !$('.mail-fly')`));
+        await test('Een leeg formulier wordt niet verstuurd', () => b.js(`${nep({ ok: true })} $('#contactForm').reset(); ${verstuur} await wacht(300); return window.__post.length === 0 && !$('.sent')`));
         await test('Zonder toestemming wordt het niet verstuurd', () => b.js(`${vul} $('#contactForm [name=consent]').checked = false; ${verstuur} await wacht(300); return window.__post.length === 0`));
         await test('Een fout van de server is te lezen en de tekst blijft staan', () => b.js(`${nep({ ok: false, message: 'Testfout' })} ${vul} ${verstuur} await tot(() => $('#formMessage').textContent); return $('#formMessage').textContent === 'Testfout' && $('#name').value === 'Test' && !$('#contactForm [type=submit]').disabled`));
         await test('Zonder internet verschijnt het telefoonnummer', () => b.js(`${nep(null)} ${verstuur} return tot(() => $('#formMessage').textContent.includes('+32 483 18 26 63'))`));
-        await test('Versturen: envelop vliegt weg, daarna "' + tekst.klaar + '"', () => b.js(`${nep({ ok: true, mail: true, message: 'Bedankt' })} ${vul} ${verstuur}
-            const envelop = await tot(() => $('.mail-fly .mail-env'), 3000), klaar = await tot(() => $('.sent h3')?.textContent === '${tekst.klaar}');
-            const [url, velden] = window.__post[0], weg = await tot(() => !$('.mail-fly'), 3000);
-            return envelop && klaar && weg && window.__post.length === 1 && url.endsWith('/api/contact.php') && velden.lang === '${taal}' && velden.service === 'sport' && velden.consent === '1'
+        await test('Versturen: het skelet bedankt en er staat "' + tekst.klaar + '"', () => b.js(`${nep({ ok: true, mail: true, message: 'Bedankt' })} ${vul} ${verstuur}
+            const skelet = await tot(() => $('#contact').classList.contains('verstuurd'), 3000), klaar = await tot(() => $('.sent h3')?.textContent === '${tekst.klaar}');
+            const [url, velden] = window.__post[0];
+            return skelet && klaar && window.__post.length === 1 && url.endsWith('/api/contact.php') && velden.lang === '${taal}' && velden.service === 'sport' && velden.consent === '1'
                 && $('.sent').textContent.includes('${tekst.mail}') && $('.sent').textContent.includes('test@example.com')`));
         await test('Daarna kan er nog een aanvraag vertrekken', () => b.js(`$('.sent-again').click(); return $('#name').offsetHeight > 0 && $('#name').value === '' && !$('.sent')`));
 
         await b.open(pad, 1440, 900, { rustig: true });
-        await test('Met "minder beweging" komt de melding meteen, zonder envelop', () => b.js(`${nep({ ok: true, mail: false, message: 'Bedankt' })} ${vul} ${verstuur} const k = await tot(() => $('.sent'), 1500); return k && !$('.mail-fly') && !$('.sent').textContent.includes('${tekst.mail}')`));
+        await test('Met "minder beweging" komt de melding meteen', () => b.js(`${nep({ ok: true, mail: false, message: 'Bedankt' })} ${vul} ${verstuur} const k = await tot(() => $('.sent'), 1500); return k && !$('.sent').textContent.includes('${tekst.mail}')`));
 
         regels.push(`\n${taal.toUpperCase()} op gsm`);
         await b.open(pad, 390, 844, { gsm: true });
@@ -146,7 +148,7 @@ async function testTaal(taal) {
             const fouten = [];
             for (const k of $$('.service-card')) {
                 k.scrollIntoView({ block: 'center' }); $('.service-flip-btn', k).click();
-                const zichtbaar = await tot(() => getComputedStyle($('.service-back', k)).opacity === '1', 2000);
+                const zichtbaar = await tot(() => getComputedStyle($('.service-back', k)).opacity === '1');
                 if (!zichtbaar || !k.classList.contains('is-flipped') || $('#treatment').open) fouten.push($('h3', k).textContent);
                 $('.service-back-title', k).click(); await wacht(80); if (k.classList.contains('is-flipped')) fouten.push($('h3', k).textContent + ' draait niet terug');
             }
