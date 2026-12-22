@@ -25,6 +25,14 @@
             "problemMatcher": []
         },
         {
+            "label": "✅ Alles testen",
+            "type": "shell",
+            "command": "bash tests/alles.sh",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": [],
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
             "label": "📊 Status publicatie bekijken",
             "type": "shell",
             "command": "echo 'Open: https://github.com/Macie69/KinesistMerksem/actions'",

@@ -18,26 +18,29 @@
     <link rel="alternate" hreflang="x-default" href="https://kinesistmerksem.com/">
     
     <title>M-Physio Care | Kinesitherapie Merksem</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     
     <!-- Preconnect for better performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Preload critical resources -->
-    <link rel="preload" href="/css/styles.css" as="style">
+    <link rel="preload" href="/css/styles.css?v=2" as="style">
     <link rel="preload" href="/img/logo.svg" as="image">
     
     <!-- Fonts - loaded with display=swap for better performance -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <!-- Main stylesheet -->
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/styles.css?v=2">
     
     <!-- Critical CSS for above-the-fold content (inline for faster rendering) -->
     <style>
         /* Critical inline CSS for faster first paint */
-        body { font-family: 'Outfit', -apple-system, sans-serif; background-color: #FAF9F7; }
-        .header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(250, 249, 247, 0.85); }
+        body { font-family: 'Outfit', -apple-system, sans-serif; background-color: #F6F3F1; }
+        .header { position: fixed; left: 0; width: 100%; z-index: 1000; }
         .logo { display: flex; align-items: center; gap: 0.75rem; }
         .logo-icon { width: 50px; height: 50px; }
         .hero { min-height: 100vh; padding-top: 100px; }
@@ -57,9 +60,9 @@
             <a href="/nl/" class="logo">
                 <span class="logo-icon">
                     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
-                        <path d="M20 8 C20 8, 12 16, 12 22 C12 28, 16 32, 20 32 C24 32, 28 28, 28 22 C28 16, 20 8, 20 8 Z" fill="currentColor" opacity="0.3"/>
-                        <path d="M20 12 Q16 18, 16 22 Q16 28, 20 28 Q24 28, 24 22 Q24 18, 20 12" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        <circle cx="20" cy="20" r="18.75" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 7.2C18.3 10.6 11.75 17 11.75 23.4a8.25 8.25 0 0 0 16.5 0C28.25 17 21.7 10.6 20 7.2Z" fill="currentColor" opacity="0.3"/>
+                        <path d="M20 12.9C18.7 15.6 15.6 19.3 15.6 23.2a4.4 4.4 0 0 0 8.8 0C24.4 19.3 21.3 15.6 20 12.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                     </svg>
                 </span>
                 <span class="logo-text">M-Physio Care</span>
@@ -87,7 +90,7 @@
                 </ul>
             </nav>
             
-            <button class="nav-toggle" id="navToggle" aria-label="Menu openen">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-label="Menu openen">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -102,7 +105,7 @@
                 <span class="lang-banner-flag">🇵🇱</span>
                 <span class="lang-banner-text">Strona dostępna po polsku!</span>
                 <a href="/pl/" class="lang-banner-btn">Zmień język</a>
-                <button class="lang-banner-close" onclick="closeLangBanner()" aria-label="Zamknij">
+                <button class="lang-banner-close" aria-label="Zamknij">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="18" y1="6" x2="6" y2="18"/>
                         <line x1="6" y1="6" x2="18" y2="18"/>
@@ -113,6 +116,7 @@
 
         <!-- Hero Section -->
         <section class="hero">
+            <canvas class="fx-silk" aria-hidden="true"></canvas>
             <div class="container hero-container">
                 <div class="hero-content">
                     <span class="hero-eyebrow">Kinesitherapie in Merksem</span>
@@ -214,7 +218,7 @@
                         </div>
                         <div class="service-content">
                             <h3 class="service-title">Postoperatieve revalidatie</h3>
-                            <p class="service-text">Individueel afgestemde programma's voor een veilig en efficiënt herstel na uw operatie, met progressieve opbouw.</p>
+                            <p class="service-text">Individueel afgestemde programma’s voor een veilig en efficiënt herstel na uw operatie, met progressieve opbouw.</p>
                             <button type="button" class="service-link service-flip-btn" aria-expanded="false" aria-controls="service-revalidatie-achterkant">
                                 <span>Meer info</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -354,7 +358,7 @@
                         </div>
                         <div class="service-content">
                             <h3 class="service-title">Preventie & houdingsadvies</h3>
-                            <p class="service-text">Houdingsanalyse, ergonomisch advies en praktische oefenschema's om klachten te voorkomen en gezond te blijven bewegen.</p>
+                            <p class="service-text">Houdingsanalyse, ergonomisch advies en praktische oefenschema’s om klachten te voorkomen en gezond te blijven bewegen.</p>
                             <button type="button" class="service-link service-flip-btn" aria-expanded="false" aria-controls="service-preventie-achterkant">
                                 <span>Meer info</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -531,11 +535,11 @@
                         <div class="practice-hours">
                             <div class="hours-row">
                                 <span>Maandag</span>
-                                <span>9:00 - 20:00</span>
+                                <span>9:00 – 20:00</span>
                             </div>
                             <div class="hours-row">
                                 <span>Dinsdag</span>
-                                <span>9:00 - 20:00</span>
+                                <span>9:00 – 20:00</span>
                             </div>
                             <div class="hours-row">
                                 <span>Woensdag</span>
@@ -543,11 +547,11 @@
                             </div>
                             <div class="hours-row">
                                 <span>Donderdag</span>
-                                <span>9:00 - 20:00</span>
+                                <span>9:00 – 20:00</span>
                             </div>
                             <div class="hours-row">
                                 <span>Vrijdag</span>
-                                <span>9:00 - 15:00</span>
+                                <span>9:00 – 15:00</span>
                             </div>
                             <div class="hours-row">
                                 <span>Weekend</span>
@@ -568,7 +572,7 @@
                             Kinesist Merksem<br>
                             Laarsebaan 44<br>
                             2170 Antwerpen<br>
-                            <button class="practice-map-link" onclick="openMapModal()">Bekijk op kaart →</button>
+                            <button class="practice-map-link" type="button">Bekijk op kaart →</button>
                         </p>
                     </div>
                     
@@ -613,7 +617,7 @@
                     <blockquote class="testimonial">
                         <div class="testimonial-content">
                             <div class="testimonial-stars">★★★★★</div>
-                            <p>"Rustige en deskundige begeleiding. Na 6 weken behandeling heb ik geen pijn meer tijdens het werk. Zeer tevreden over de persoonlijke aanpak."</p>
+                            <p>“Rustige en deskundige begeleiding. Na 6 weken behandeling heb ik geen pijn meer tijdens het werk. Zeer tevreden over de persoonlijke aanpak.”</p>
                         </div>
                         <footer class="testimonial-footer">
                             <cite>— Sara V., Merksem</cite>
@@ -623,7 +627,7 @@
                     <blockquote class="testimonial">
                         <div class="testimonial-content">
                             <div class="testimonial-stars">★★★★★</div>
-                            <p>"Heldere uitleg bij elke stap van de behandeling. De oefeningen voor thuis zijn praktisch en helpen echt. Aanrader!"</p>
+                            <p>“Heldere uitleg bij elke stap van de behandeling. De oefeningen voor thuis zijn praktisch en helpen echt. Aanrader!”</p>
                         </div>
                         <footer class="testimonial-footer">
                             <cite>— Tom D., Antwerpen</cite>
@@ -633,7 +637,7 @@
                     <blockquote class="testimonial">
                         <div class="testimonial-content">
                             <div class="testimonial-stars">★★★★★</div>
-                            <p>"Na mijn knieoperatie was ik onzeker over de revalidatie. Dankzij de professionele begeleiding kon ik sneller dan verwacht terug sporten."</p>
+                            <p>“Na mijn knieoperatie was ik onzeker over de revalidatie. Dankzij de professionele begeleiding kon ik sneller dan verwacht terug sporten.”</p>
                         </div>
                         <footer class="testimonial-footer">
                             <cite>— Lien M., Deurne</cite>
@@ -645,13 +649,14 @@
 
         <!-- Contact Section -->
         <section class="contact" id="contact">
+            <canvas class="fx-rain" aria-hidden="true"></canvas>
             <div class="container contact-container">
                 <div class="contact-info">
                     <span class="section-eyebrow">Contact</span>
                     <h2 class="section-title">Maak een afspraak</h2>
                     <p class="contact-intro">
                         Heeft u vragen of wilt u een afspraak maken? Neem gerust contact op via 
-                        onderstaand formulier, telefoon of e-mail. Ik reageer zo snel mogelijk.
+                        onderstaand formulier, telefoon of <span class="heel">e-mail</span>. Ik reageer zo snel mogelijk.
                     </p>
                     
                     <div class="contact-methods">
@@ -719,16 +724,11 @@
                         <textarea id="message" name="message" rows="4" placeholder="Beschrijf kort uw klachten of vraag..."></textarea>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="date">Voorkeursdatum (optioneel)</label>
-                        <input type="date" id="date" name="voorkeursdatum">
-                    </div>
-
                     <!-- Toestemming (GDPR) -->
                     <div class="form-group form-consent">
                         <label class="consent-label">
                             <input type="checkbox" name="consent" value="1" required>
-                            <span>Ik ga akkoord dat M-Physio Care mijn gegevens gebruikt om contact met mij op te nemen over mijn afspraak. <span class="required">*</span></span>
+                            <span>Ik ga akkoord met de <a href="/nl/privacy/" target="_blank">privacyverklaring</a>. M-Physio Care mag mijn gegevens, ook over mijn gezondheid, gebruiken om mijn aanvraag te behandelen. <span class="required">*</span></span>
                         </label>
                     </div>
 
@@ -764,9 +764,9 @@
                     <a href="/nl/" class="logo">
                         <span class="logo-icon">
                             <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
-                                <path d="M20 8 C20 8, 12 16, 12 22 C12 28, 16 32, 20 32 C24 32, 28 28, 28 22 C28 16, 20 8, 20 8 Z" fill="currentColor" opacity="0.3"/>
-                                <path d="M20 12 Q16 18, 16 22 Q16 28, 20 28 Q24 28, 24 22 Q24 18, 20 12" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                <circle cx="20" cy="20" r="18.75" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 7.2C18.3 10.6 11.75 17 11.75 23.4a8.25 8.25 0 0 0 16.5 0C28.25 17 21.7 10.6 20 7.2Z" fill="currentColor" opacity="0.3"/>
+                                <path d="M20 12.9C18.7 15.6 15.6 19.3 15.6 23.2a4.4 4.4 0 0 0 8.8 0C24.4 19.3 21.3 15.6 20 12.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                             </svg>
                         </span>
                         <span class="logo-text">M-Physio Care</span>
@@ -808,7 +808,7 @@
             <div class="footer-bottom">
                 <p>&copy; <span id="year"></span> M-Physio Care. Alle rechten voorbehouden.</p>
                 <div class="footer-links">
-                    <a href="#">Privacy</a>
+                    <a href="/nl/privacy/">Privacyverklaring</a>
                     <a href="#">Voorwaarden</a>
                 </div>
             </div>
@@ -828,9 +828,9 @@
 
     <!-- Map Modal -->
     <div class="map-modal" id="mapModal">
-        <div class="map-modal-backdrop" onclick="closeMapModal()"></div>
+        <div class="map-modal-backdrop"></div>
         <div class="map-modal-content">
-            <button class="map-modal-close" onclick="closeMapModal()" aria-label="Sluiten">
+            <button class="map-modal-close" type="button" aria-label="Sluiten">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="6" x2="6" y2="18"/>
                     <line x1="6" y1="6" x2="18" y2="18"/>
@@ -867,6 +867,33 @@
         </div>
     </div>
 
-    <script src="/js/main.js"></script>
+    <!-- Venster bij "Meer info": js/main.js vult het met de gekozen behandeling -->
+    <dialog class="treatment" id="treatment" aria-labelledby="treatment-title">
+        <button type="button" class="treatment-close" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="treatment-side">
+            <div class="treatment-photo"><img src="data:," alt=""></div>
+            <div class="treatment-for">
+                <h3>Geschikt bij</h3>
+                <ul></ul>
+            </div>
+        </div>
+        <div class="treatment-body">
+            <h2 id="treatment-title"></h2>
+            <p class="treatment-text"></p>
+            <p class="treatment-note">We starten met een grondige intake en onderzoek en stellen samen haalbare doelen op. U weet altijd wat we doen en waarom.</p>
+            <div class="treatment-actions">
+                <a href="#contact" class="btn btn-primary treatment-book">Afspraak maken</a>
+                <a href="tel:+32483182663" class="treatment-call">Bel 0483 18 26 63</a>
+            </div>
+            <div class="treatment-nav">
+                <button type="button" data-step="-1" aria-label="Vorige behandeling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Vorige</span></button>
+                <button type="button" data-step="1" aria-label="Volgende behandeling"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="/js/main.js?v=2"></script>
+    <!-- Zijden lint in de hero en regen bij contact (three.js laadt pas wanneer het in beeld komt) -->
+    <script type="module" src="/js/three-effects.js"></script>
 </body>
 </html>

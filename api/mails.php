@@ -44,7 +44,9 @@ function mail_voor_praktijk(array $a, array $layout = []): array
 
     $tekst = "Nieuwe afspraakaanvraag #{$a['id']}\n\n"
         . "Naam: $naam\nE-mail: {$a['email']}\nTelefoon: {$a['telefoon']}\n"
-        . "Behandeling: {$a['behandeling']}\nVoorkeursdatum: $datum\n\nBericht:\n{$a['bericht']}\n";
+        . "Behandeling: {$a['behandeling']}\n"
+        . ($datum !== '' ? "Voorkeursdatum: $datum\n" : '')
+        . "\nBericht:\n{$a['bericht']}\n";
 
     return [$onderwerp, $html, $tekst];
 }

@@ -11,13 +11,16 @@ Website van **M-Physio Care**, kinesitherapiepraktijk in Merksem (Antwerpen).
 | `index.html` | Stuurt door naar `/nl/` of `/pl/` (gekozen taal of browsertaal) |
 | `nl/index.html` | Nederlandse website → `kinesistmerksem.com/nl/` |
 | `pl/index.html` | Poolse website → `kinesistmerksem.com/pl/` |
+| `nl/privacy/`, `pl/prywatnosc/` | Privacyverklaring |
 | `css/`, `js/`, `img/` | Styling, scripts, afbeeldingen |
 | `api/contact.php` | Contactformulier: opslaan in database + e-mails |
 | `api/mails.php` | Teksten van de e-mails (NL/PL) |
 | `api/config.example.php` | Voorbeeld-instellingen (kopiëren naar `config.php`) |
+| `api/opruimen.php` | Dagelijkse cronjob: wist aanvragen ouder dan 1 jaar |
 | `beheer/` | Beheerpagina om aanvragen te bekijken (met wachtwoord) |
 | `data/` | SQLite-database met aanvragen (beschermd, niet op GitHub) |
 | `.htaccess` | Nette URL's, HTTPS, beveiliging |
+| `tests/` | Automatische tests (gaan niet mee naar de server) |
 
 ## Contactformulier
 
@@ -48,6 +51,24 @@ Website gestopt? *Terminal → Run Task → 🧪 Website + testmailbox (her)star
 Opslaan op GitHub: *Source Control → bericht typen → Commit* (pusht automatisch).
 
 > In Codespaces gaan er geen echte mails naar patiënten: alles wordt opgevangen in de testmailbox.
+
+## Testen
+
+Eén opdracht controleert de hele site, in ongeveer een halve minuut. Doe dit na elke wijziging:
+
+- **Windows:** dubbelklik op `tests/test.cmd` (Docker Desktop en de website moeten draaien)
+- **VS Code:** *Terminal → Run Task → ✅ Alles testen*
+- **Terminal:** `bash tests/alles.sh`
+
+Onderaan staat `✅ Alles werkt` of `❌ Er is iets mis`. Bij een fout staat er `FOUT` met wat er misging.
+
+| Bestand | Controleert |
+|---------|-------------|
+| `tests/server.php` | links en foto's, NL/PL gelijk, formulier, mails, spam, beveiliging, beheer, bewaartermijn |
+| `tests/browser.mjs` | behandelkaarten, venster, menu, formulier, envelop en regen in Chrome, op pc en gsm |
+
+De tests gebruiken een aparte database en testmailbox: echte aanvragen blijven onaangeraakt.
+Niet getest: hoe mooi iets is, Safari en Firefox, en de echte server van Hostinger.
 
 ## Later: automatisch publiceren naar Hostinger
 

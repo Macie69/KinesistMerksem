@@ -254,7 +254,7 @@ p:last-child {
     font-size: 0.9375rem;
     font-weight: 500;
     border-radius: var(--radius-full);
-    transition: all var(--transition-base);
+    transition: background-color var(--transition-base), background var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), color var(--transition-base);
     white-space: nowrap;
 }
 
@@ -313,7 +313,7 @@ p:last-child {
     background: rgba(250, 249, 247, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    transition: all var(--transition-base);
+    transition: box-shadow var(--transition-base), background-color var(--transition-base);
 }
 
 .header.scrolled {
@@ -421,7 +421,7 @@ p:last-child {
     width: 100%;
     height: 2px;
     background: var(--color-text);
-    transition: all var(--transition-base);
+    transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
 @media (max-width: 768px) {
@@ -435,7 +435,7 @@ p:last-child {
         transform: translateY(-100%);
         opacity: 0;
         visibility: hidden;
-        transition: all var(--transition-base);
+        transition: transform var(--transition-base), opacity var(--transition-base), visibility var(--transition-base);
         box-shadow: var(--shadow-md);
     }
     
@@ -855,7 +855,7 @@ p:last-child {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
     box-shadow: var(--shadow-sm);
 }
 
@@ -881,7 +881,7 @@ p:last-child {
     height: 10px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.5);
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .slider-dot:hover {
@@ -952,7 +952,7 @@ p:last-child {
     background: var(--color-cream);
     padding: var(--space-lg);
     border-radius: var(--radius-lg);
-    transition: all var(--transition-base);
+    transition: box-shadow var(--transition-base), transform var(--transition-base);
 }
 
 .practice-card:hover {
@@ -1025,7 +1025,7 @@ p:last-child {
 
 .testimonials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: var(--space-lg);
 }
 
@@ -1034,7 +1034,7 @@ p:last-child {
     padding: var(--space-lg);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
-    transition: all var(--transition-base);
+    transition: box-shadow var(--transition-base), transform var(--transition-base);
 }
 
 .testimonial:hover {
@@ -1198,7 +1198,7 @@ p:last-child {
     background: var(--color-cream);
     border: 1px solid var(--color-accent);
     border-radius: var(--radius-sm);
-    transition: all var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .contact-form input:focus,
@@ -1375,7 +1375,7 @@ p:last-child {
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-lg), var(--shadow-glow);
     z-index: 900;
-    transition: all var(--transition-base);
+    transition: transform var(--transition-base), opacity var(--transition-base), box-shadow var(--transition-base);
     transform: translateY(100px);
     opacity: 0;
 }
@@ -1464,7 +1464,7 @@ p:last-child {
 .animate-on-scroll {
     opacity: 0;
     transform: translateY(40px);
-    transition: all var(--transition-slower);
+    transition: opacity var(--transition-slower), transform var(--transition-slower);
 }
 
 .animate-on-scroll.visible {
@@ -1519,7 +1519,7 @@ p:last-child {
     border: 1px solid var(--color-accent);
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: background-color var(--transition-base), border-color var(--transition-base);
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 600;
@@ -1601,7 +1601,7 @@ p:last-child {
     font-weight: 600;
     font-size: 0.875rem;
     text-decoration: none;
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .lang-banner-btn:hover {
@@ -1619,7 +1619,7 @@ p:last-child {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast);
     margin-left: 0.5rem;
 }
 
@@ -1683,7 +1683,7 @@ p:last-child {
     justify-content: center;
     opacity: 0;
     visibility: hidden;
-    transition: all var(--transition-base);
+    transition: opacity var(--transition-base), visibility var(--transition-base);
 }
 
 .map-modal.active {
@@ -1731,7 +1731,7 @@ p:last-child {
     border: none;
     border-radius: 50%;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast);
 }
 
 .map-modal-close:hover {
@@ -1767,7 +1767,7 @@ p:last-child {
     padding: 1rem 1.25rem;
     background: var(--color-warm-gray);
     border-radius: var(--radius-md);
-    transition: all var(--transition-base);
+    transition: background-color var(--transition-base), transform var(--transition-base);
     font-weight: 500;
 }
 
@@ -1859,7 +1859,7 @@ p:last-child {
 
 
 /* --------------------------------------------------------------------------
-   Servicekaarten: omdraaien bij "Meer info" (nog eens klikken = terug)
+   Servicekaarten: op gsm omdraaien bij "Meer info" (nog eens klikken = terug)
    -------------------------------------------------------------------------- */
 .service-flip {
     display: grid;              /* voor- en achterkant op dezelfde plek */
@@ -2047,6 +2047,11 @@ p:last-child {
     .service-card-highlight .service-back-actions { grid-area: actions; margin-top: var(--space-lg); }
 }
 
+/* Vanaf 861px opent "Meer info" het venster .treatment (onderaan dit bestand) in plaats van te draaien */
+@media (min-width: 861px) {
+    .service-back { display: none !important; }
+}
+
 /* Bezoekers die liever geen bewegingen zien: direct wisselen */
 @media (prefers-reduced-motion: reduce) {
     .service-front,
@@ -2055,3 +2060,865 @@ p:last-child {
         transform: none !important;
     }
 }
+/* ==========================================================================
+   GLASLAAG — matglas over een warm kleurverloop
+   Recept (zoals Aivas): halftransparant vlak + blur/saturate van wat erachter
+   ligt + dunne lichte binnenrand + diepe zachte schaduw. Kleuren blijven die
+   van M-Physio Care (oudroze, perzik, crème).
+   ========================================================================== */
+:root {
+    --bg-dusk: #F6EAE4;
+
+    --glass: rgba(255, 252, 250, 0.46);
+    --glass-strong: rgba(255, 251, 249, 0.66);
+    --glass-blur: 22px;
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    --glass-shadow: 0 30px 60px -32px rgba(122, 72, 78, 0.38), 0 2px 6px -2px rgba(122, 72, 78, 0.08);
+
+    --glass-dark: rgba(44, 32, 36, 0.52);
+    --glass-dark-strong: rgba(36, 26, 30, 0.68);
+    --glass-dark-edge: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+
+    --ink-night: #241A1D;
+    --radius-card: 22px;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Achtergrond: warme "schemering" die door het glas schemert ---------- */
+body {
+    background-color: var(--bg-dusk);
+    background-image:
+        radial-gradient(1200px 700px at 85% -10%, rgba(240, 190, 168, 0.65), transparent 60%),
+        radial-gradient(900px 700px at -10% 30%, rgba(214, 160, 166, 0.45), transparent 60%),
+        radial-gradient(900px 600px at 100% 70%, rgba(232, 205, 222, 0.55), transparent 60%),
+        linear-gradient(180deg, #F8EDE7 0%, #F4E4DD 100%);
+    background-attachment: fixed;
+}
+
+.bg-circle {
+    filter: blur(90px);
+    opacity: 0.7;
+    will-change: transform;
+}
+.bg-circle-1 { width: 720px; height: 720px; background: #F2C3AE; top: -240px; right: -180px; animation: glow-drift 26s ease-in-out infinite alternate; }
+.bg-circle-2 { width: 620px; height: 620px; background: #D79FA3; bottom: 12%; left: -200px; animation: glow-drift 32s ease-in-out infinite alternate-reverse; }
+.bg-circle-3 { width: 520px; height: 520px; background: #E9CFE0; bottom: -140px; right: 18%; animation: glow-drift 38s ease-in-out infinite alternate; }
+
+@keyframes glow-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(60px, 40px, 0) scale(1.08); }
+}
+
+/* Secties laten de achtergrond zien in plaats van effen wit */
+.services,
+.practice,
+.testimonials {
+    background: transparent;
+}
+
+/* ---------- Gedeelde glasvlakken ---------- */
+.hero-card,
+.service-front,
+.service-back,
+.practice-card,
+.testimonial,
+.credential,
+.map-modal-content {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+}
+
+/* ---------- Header: twee zwevende glaspillen ---------- */
+.header {
+    top: 14px;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    pointer-events: none;           /* klikken gaat door de lege ruimte tussen de pillen */
+}
+.header.scrolled { box-shadow: none; }
+
+.header-inner {
+    min-height: 0;
+    padding: 0 16px;
+    max-width: 1392px;              /* 1360px + de marge links en rechts */
+}
+
+.header .logo,
+.header .nav,
+.nav-toggle {
+    pointer-events: auto;
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: var(--glass-edge), 0 14px 34px -18px rgba(122, 72, 78, 0.45);
+    border-radius: var(--radius-full);
+    transition: background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+.header.scrolled .logo,
+.header.scrolled .nav,
+.header.scrolled .nav-toggle {
+    background: rgba(255, 251, 249, 0.8);
+}
+
+.header .logo { padding: 6px 20px 6px 8px; gap: 0.5rem; }
+.header .logo-icon { width: 40px; height: 40px; }
+.header .logo-text { font-size: 1.3rem; }
+
+.header .nav { padding: 5px; }
+.nav-list { gap: 2px; }
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.05rem;
+    border-radius: var(--radius-full);
+    color: var(--color-text);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-link::after { display: none; }
+.nav-link:hover { background: rgba(255, 255, 255, 0.7); }
+.nav-link.active { background: rgba(224, 175, 160, 0.35); }
+
+.nav-cta {
+    background: var(--ink-night);
+    margin-left: 4px;
+    padding: 0.6rem 1.25rem;
+}
+.nav-cta:hover,
+.nav-cta.active {
+    background: #3A2C30;
+    transform: none;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid rgba(61, 57, 53, 0.14);
+    padding: 0.5rem 0.8rem;
+    margin-right: 2px;
+}
+.lang-btn:hover { background: rgba(255, 255, 255, 0.7); border-color: rgba(187, 133, 136, 0.5); }
+
+.nav-toggle {
+    width: 48px;
+    height: 48px;
+    padding: 0 13px;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .header { top: 10px; }
+    .header .logo { padding-right: 16px; }
+    .header .logo-icon { width: 34px; height: 34px; }
+    .header .logo-text { font-size: 1.15rem; }
+
+    .header .nav {
+        position: fixed;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        width: auto;
+        padding: var(--space-md);
+        border-radius: var(--radius-card);
+        background: rgba(255, 251, 249, 0.86);
+        box-shadow: var(--glass-edge), var(--glass-shadow);
+        transform: translateY(-12px) scale(0.98);
+    }
+    .header .nav.active { transform: none; }
+    .nav-list { align-items: stretch; gap: 4px; }
+    .nav-link { display: flex; justify-content: center; padding: 0.85rem 1rem; font-size: 1rem; }
+    .nav-cta { margin: 6px 0 0; }
+    .lang-switcher { justify-content: center; margin-bottom: 6px; }
+}
+
+/* ---------- Knoppen ---------- */
+.btn-primary {
+    background: linear-gradient(180deg, #C4908F 0%, #B07A7E 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 26px -12px rgba(154, 107, 110, 0.75);
+}
+.btn-primary:hover {
+    background: linear-gradient(180deg, #B98587 0%, #9A6B6E 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 16px 30px -12px rgba(154, 107, 110, 0.85);
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.35);
+    backdrop-filter: blur(16px) saturate(1.35);
+    border: 0;
+    box-shadow: var(--glass-edge), 0 10px 24px -14px rgba(122, 72, 78, 0.45);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.72); }
+
+/* ---------- Hero ---------- */
+.hero { overflow: hidden; }
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: -10% -10% auto auto;
+    width: 70vw;
+    height: 90vh;
+    background: radial-gradient(closest-side, rgba(241, 186, 160, 0.55), transparent);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Foto in een glazen lijst */
+.hero-image-frame {
+    padding: 10px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow: var(--glass-edge), 0 50px 90px -40px rgba(122, 72, 78, 0.55);
+}
+.hero-image-frame::before { display: none; }
+.hero-image { border-radius: 22px; }
+
+.hero-card {
+    background: var(--glass-strong);
+    border-radius: 18px;
+    padding: 0.9rem 1.2rem;
+}
+.hero-card-icon { background: var(--color-primary); }
+
+/* ---------- Behandelingen ---------- */
+.service-face {
+    border: 0;
+    border-radius: var(--radius-card);
+}
+.service-front { background: var(--glass); }
+.service-back  { background: linear-gradient(160deg, rgba(255, 250, 247, 0.72) 0%, rgba(245, 222, 214, 0.62) 100%); }
+
+.service-image { margin: 8px 8px 0; border-radius: 16px; }
+.service-image img { border-radius: 16px; }
+
+.service-card:hover .service-face,
+.service-card.is-flipped .service-face {
+    border-color: transparent;
+    box-shadow: var(--glass-edge), 0 40px 70px -34px rgba(122, 72, 78, 0.5);
+}
+
+/* ---------- Over mij ---------- */
+.about-slider {
+    padding: 10px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow: var(--glass-edge), 0 50px 90px -40px rgba(122, 72, 78, 0.55);
+}
+.about-slider-track { border-radius: 22px; overflow: hidden; }
+.about-slider-nav {
+    left: 50%;
+    right: auto;
+    bottom: 22px;
+    transform: translateX(-50%);
+    padding: 6px;
+    border-radius: var(--radius-full);
+    background: rgba(36, 26, 30, 0.35);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: var(--glass-dark-edge);
+}
+.slider-btn {
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: none;
+}
+.about-accent {
+    width: 260px;
+    height: 260px;
+    top: -60px;
+    right: -60px;
+    border-radius: 50%;
+    background: #F0BBA4;
+    filter: blur(50px);
+    opacity: 0.8;
+}
+
+.about-credentials { flex-direction: row; flex-wrap: wrap; gap: 0.6rem; }
+.credential {
+    padding: 0.6rem 1rem 0.6rem 0.7rem;
+    border-radius: var(--radius-full);
+}
+.credential-icon { width: 20px; height: 20px; }
+.credential-text { font-size: 0.875rem; font-weight: 500; }
+
+/* ---------- Praktijk en ervaringen ---------- */
+.practice-card,
+.testimonial {
+    border-radius: var(--radius-card);
+}
+.practice-card:hover,
+.testimonial:hover {
+    box-shadow: var(--glass-edge), 0 40px 70px -34px rgba(122, 72, 78, 0.5);
+}
+.practice-icon {
+    width: 52px;
+    height: 52px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: var(--glass-edge);
+}
+.hours-row { padding-bottom: 0.45rem; border-bottom: 1px solid rgba(61, 57, 53, 0.08); }
+.hours-row:last-child { border-bottom: 0; }
+.testimonial-footer { border-top-color: rgba(61, 57, 53, 0.1); }
+.testimonial-stars { color: var(--color-primary); }
+
+/* ---------- Contact: avondsfeer met donker glas ---------- */
+.contact {
+    position: relative;
+    color: #F4ECE8;
+    background:
+        radial-gradient(800px 500px at 15% 20%, rgba(187, 133, 136, 0.55), transparent 65%),
+        radial-gradient(700px 500px at 90% 85%, rgba(224, 160, 130, 0.38), transparent 65%),
+        radial-gradient(600px 400px at 70% 10%, rgba(140, 100, 140, 0.35), transparent 65%),
+        linear-gradient(180deg, #3A2A2E 0%, var(--ink-night) 100%);
+    border-radius: 40px 40px 0 0;
+    overflow: hidden;
+}
+.contact .section-eyebrow { color: #E7B7A6; }
+.contact .section-title { color: #FBF5F2; }
+.contact-intro { color: rgba(244, 236, 232, 0.75); }
+
+.contact-method {
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: var(--glass-dark-edge);
+    color: #FBF5F2;
+}
+.contact-method:hover { background: rgba(255, 255, 255, 0.09); }
+.contact-method-icon { background: rgba(231, 183, 166, 0.16); color: #EBC0B0; }
+.contact-method-text strong { color: rgba(244, 236, 232, 0.6); }
+
+.contact-form {
+    background: var(--glass-dark);
+    -webkit-backdrop-filter: blur(24px) saturate(1.3);
+    backdrop-filter: blur(24px) saturate(1.3);
+    box-shadow: var(--glass-dark-edge), 0 50px 100px -40px rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius-card);
+    color-scheme: dark;
+}
+.contact-form label { color: rgba(251, 245, 242, 0.9); }
+.contact-form .required { color: #EBB3A3; }
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    min-height: 50px;
+    color: #FBF5F2;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+}
+.contact-form textarea { min-height: 120px; }
+.contact-form .consent-label { display: flex; }
+.contact-form .consent-label input[type="checkbox"] { min-height: 0; padding: 0; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: rgba(244, 236, 232, 0.45); }
+.contact-form input:hover,
+.contact-form select:hover,
+.contact-form textarea:hover { border-color: rgba(255, 255, 255, 0.3); }
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #E0AFA0;
+    background-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 3px rgba(224, 175, 160, 0.22);
+}
+.contact-form select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23E8D9D3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+.contact-form select option { color: var(--color-text); background: #FBF5F2; }
+.consent-label { color: rgba(244, 236, 232, 0.8); }
+.contact-form .btn-primary { width: 100%; }
+
+.form-message.success { background: rgba(120, 200, 150, 0.14); color: #A8E2BC; }
+.form-message.error   { background: rgba(240, 110, 100, 0.14); color: #F5B0A8; }
+
+/* Footer sluit naadloos aan op de donkere contactsectie */
+.footer {
+    background: var(--ink-night);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Zwevende elementen ---------- */
+.floating-cta {
+    background: linear-gradient(180deg, #C4908F 0%, #B07A7E 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 18px 36px -14px rgba(122, 72, 78, 0.7);
+}
+
+.lang-banner {
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 0.6rem 0.6rem 0.6rem 1.25rem;
+    border-radius: var(--radius-full);
+    background: rgba(44, 32, 36, 0.62);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: var(--glass-dark-edge), 0 20px 40px -16px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, calc(100% + 24px));
+}
+.lang-banner.visible { transform: translate(-50%, 0); }
+@media (max-width: 480px) {
+    .lang-banner { border-radius: 20px; padding: 1rem; }
+}
+
+.map-modal-backdrop {
+    background: rgba(36, 26, 30, 0.35);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.map-modal-content {
+    background: var(--glass-strong);
+    border-radius: var(--radius-card);
+}
+.map-modal-close,
+.map-option { background: rgba(255, 255, 255, 0.6); }
+.map-option:hover { background: rgba(255, 255, 255, 0.9); }
+
+/* ---------- Toegankelijkheid en terugval ---------- */
+:focus-visible { outline: 2px solid var(--color-primary-dark); outline-offset: 3px; }
+.contact :focus-visible { outline-color: #E0AFA0; }
+
+/* Browsers zonder backdrop-filter: stevigere vlakken zodat tekst leesbaar blijft */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --glass: rgba(255, 250, 248, 0.92);
+        --glass-strong: rgba(255, 250, 248, 0.96);
+        --glass-dark: rgba(44, 32, 36, 0.94);
+    }
+}
+
+/* Wie minder transparantie of beweging wil */
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --glass: rgba(255, 250, 248, 0.94);
+        --glass-strong: rgba(255, 250, 248, 0.97);
+        --glass-dark: rgba(44, 32, 36, 0.95);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bg-circle { animation: none; }
+}
+
+/* ==========================================================================
+   STIJL C — helder en rustig: wit glas, strakke titels
+   ========================================================================== */
+:root{
+ --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.82);
+ --glass-edge:inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(61,57,53,.06);
+ --glass-shadow:0 18px 40px -26px rgba(61,57,53,.28);
+ --font-display:'Outfit',-apple-system,sans-serif;
+}
+body{background-color:#F6F3F1;background-image:
+ radial-gradient(900px 600px at 90% -10%, rgba(240,200,185,.45), transparent 60%),
+ radial-gradient(800px 600px at -10% 45%, rgba(225,190,195,.30), transparent 60%),
+ linear-gradient(180deg,#F8F5F3,#F3EFEC);}
+.bg-circle{opacity:.35}
+h1,h2,h3,.logo-text,.service-title,.service-back-title{font-family:'Outfit',sans-serif;letter-spacing:-.025em}
+h1{font-weight:500}h2{font-weight:500}
+.hero-title-accent{font-style:normal;color:var(--color-primary)}
+.section-eyebrow,.hero-eyebrow{letter-spacing:.08em;font-size:.8rem;background:rgba(187,133,136,.12);padding:.35rem .8rem;border-radius:999px}
+.nav-cta{background:var(--color-primary)}.nav-cta:hover{background:var(--color-primary-dark)}
+.contact{background:transparent;color:var(--color-text);border-radius:0}
+.contact .section-title{color:var(--color-text)}.contact .section-eyebrow{color:var(--color-primary)}
+.contact-intro{color:var(--color-text-light)}
+.contact-method{background:rgba(255,255,255,.7);color:var(--color-text);box-shadow:var(--glass-edge)}
+.contact-method-icon{background:rgba(187,133,136,.14);color:var(--color-primary)}
+.contact-method-text strong{color:var(--color-text-muted)}
+.contact-form{background:var(--glass-strong);box-shadow:var(--glass-edge),var(--glass-shadow);color-scheme:light}
+.contact-form label{color:var(--color-text)}
+.contact-form input,.contact-form select,.contact-form textarea{color:var(--color-text);background-color:#FBF9F8;border-color:rgba(61,57,53,.12)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--color-text-muted)}
+.consent-label{color:var(--color-text-light)}
+.contact-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238A857F' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")}
+.footer{background:#2E2A27}
+
+/* ==========================================================================
+   POLISH — leesbaarheid (WCAG AA), toestanden en rust in beweging
+   ========================================================================== */
+:root {
+    --color-primary-ink: #7A4F53;   /* roze voor kleine tekst: ruim 4,5:1, ook boven het lint en de foto */
+    --color-text-muted: #66615C;    /* was #8A857F (3,3:1) */
+    --btn-top: #94656A;
+    --btn-bottom: #7E5458;          /* wit erop: 4,9:1 tot 6:1 */
+}
+
+/* Kleine roze tekst donkerder, grote titels mogen lichter blijven */
+.section-eyebrow, .hero-eyebrow, .service-back-eyebrow, .service-link, .practice-map-link,
+.required, .testimonial-stars, .contact .section-eyebrow, .contact-form .required { color: var(--color-primary-ink); }
+.practice-map-link:hover { color: #6E4A4D; }
+.hero-title-accent { color: #9A6B6E; }
+
+/* Knoppen met witte tekst: voldoende contrast */
+.btn-primary, .nav-cta, .floating-cta {
+    background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
+}
+.btn-primary:hover, .nav-cta:hover { background: linear-gradient(180deg, #875A5E 0%, #6F4A4D 100%); }
+.btn:active { transform: scale(0.96); }
+
+/* Formulier: duidelijke rand, focus en meldingen die leesbaar zijn op wit */
+.contact-form input:hover, .contact-form select:hover, .contact-form textarea:hover { border-color: rgba(61, 57, 53, 0.3); }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+    border-color: var(--color-primary-ink);
+    box-shadow: 0 0 0 3px rgba(135, 90, 94, 0.18);
+}
+.contact :focus-visible { outline: 2px solid var(--color-primary-ink); outline-offset: 2px; }
+.contact-method:hover { background: rgba(255, 255, 255, 0.92); }
+.form-message.success { background: #E7F3EC; color: #25603C; font-weight: 500; border-radius: 12px; }
+.form-message.error { background: #FBE9E7; color: #9A2F25; font-weight: 500; border-radius: 12px; }
+
+/* Typografie: titels evenwichtig afbreken, geen losse woorden onderaan alinea's */
+h1, h2, h3, .section-title { text-wrap: balance; }
+p, .service-text, .testimonial-content p { text-wrap: pretty; }
+.hours-row span:last-child { font-variant-numeric: tabular-nums; }
+
+/* Kleine schuifpuntjes bij "Over mij": groter klikvlak (24px) zonder overlap */
+.slider-dots { gap: 0.9rem; }
+.slider-dot { position: relative; }
+.slider-dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+
+/* Achtergrondgloed stil: drie grote vervaagde vlakken animeren kost veel rekenkracht */
+.bg-circle { animation: none; will-change: auto; }
+
+/* Minder beweging: alles staat meteen goed, zonder zweven of pulseren */
+@media (prefers-reduced-motion: reduce) {
+    .hero-eyebrow, .hero-title, .hero-text, .hero-actions, .hero-visual { animation: none; opacity: 1; }
+    .hero-card, .hero-scroll-line { animation: none; }
+    .animate-on-scroll { transition: none; opacity: 1; transform: none; }
+    .btn, .floating-cta, .service-card, .testimonial, .practice-card { transition: none; }
+}
+.hero-card-text { color: #4F4A45; }
+
+/* ==========================================================================
+   3D-EFFECT (js/three-effects.js) — zijden lint in de hero
+   ========================================================================== */
+.fx-silk {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    /* links naar transparant: de zijde ligt nooit fel achter de tekst */
+    -webkit-mask-image: linear-gradient(to right, transparent 28%, #000 52%);
+    mask-image: linear-gradient(to right, transparent 28%, #000 52%);
+}
+.fx-silk.is-ready { opacity: 1; }
+.hero-container { position: relative; z-index: 1; }
+.hero-scroll { z-index: 1; }
+
+@media (max-width: 768px) {
+    .fx-silk { -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.25) 75%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.25) 75%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .fx-silk { transition: none; }
+}
+
+/* ==========================================================================
+   CONTACT — de praktijk in de regen (js/three-effects.js, .fx-rain)
+   De wazige foto staat er altijd; de regen komt eroverheen zodra hij klaar is.
+   ========================================================================== */
+.contact {
+    position: relative;
+    overflow: hidden;
+    padding-block: 7rem;
+    background: #8D8580 url(/img/praktijk-hoek-wazig.jpg) center 58% / cover no-repeat;
+}
+.contact-container { position: relative; z-index: 1; }
+.fx-rain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+.fx-rain.is-ready { opacity: 1; }
+/* Geen backdrop-filter: de shader houdt de foto achter de panelen zelf wazig en druppelvrij */
+.contact-info,
+.contact-form {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(255, 251, 249, 0.84);
+    border-radius: 28px;
+    box-shadow: inset 0 1px 0 #fff, 0 30px 60px -30px rgba(36, 26, 30, 0.45);
+}
+.contact-info { align-self: start; padding: 2.5rem; }
+.contact-intro, .contact-method-text strong { color: #57514D; }
+@media (max-width: 768px) {
+    .contact { padding-block: 5rem; }
+    .contact-info { padding: 1.75rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-rain { transition: none; } }
+
+/* De sierrand naast de foto stak op gsm buiten het scherm en maakte de pagina te breed */
+.about { overflow-x: clip; }
+
+/* ==========================================================================
+   ZETWERK — letters, afstanden en uitlijning (het ontwerp zelf blijft gelijk)
+   ========================================================================== */
+
+/* Letters: Outfit heeft een smalle spatie. Grote titels strak, kleine titels wat losser. */
+h1 { letter-spacing: -0.028em; word-spacing: 0.05em; line-height: 1.1; }
+h2 { letter-spacing: -0.02em; word-spacing: 0.06em; line-height: 1.15; }
+h3, .service-title, .service-back-title { letter-spacing: -0.01em; word-spacing: 0.04em; line-height: 1.3; }
+.logo-text { letter-spacing: -0.015em; word-spacing: 0.04em; }
+.btn, .nav-link, .floating-cta { word-spacing: 0.06em; }
+.practice-card h3 { font-weight: 600; }
+.heel { white-space: nowrap; }                       /* "e-mail" niet afbreken op het streepje */
+.service-text, .about-text p, .practice-card p { max-width: 65ch; }
+.practice-card p, .service-text { line-height: 1.65; }
+
+/* Servicekaarten: "Meer info" staat in elke kaart op dezelfde hoogte */
+.service-front { display: flex; flex-direction: column; }
+.service-content { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.service-flip-btn { margin-top: auto; }
+
+/* Ervaringen: naam en lijn onderaan, ook als een tekst korter is */
+.testimonial { display: flex; flex-direction: column; }
+.testimonial-footer { margin-top: auto; }
+.testimonial-content { padding-bottom: var(--space-md); }
+
+/* Praktijkkaarten: zelfde ritme onder elke titel */
+.practice-card h3 { margin-bottom: 0.75rem; }
+.practice-address { line-height: 1.75; }
+.practice-map-link { margin-top: 0.35rem; text-underline-offset: 0.2em; }
+.practice-card .btn { margin-top: 0.25rem; }
+
+/* Contact: beide panelen dezelfde binnenmarge, geen leeg gat onder de knop */
+.contact-form { padding: 2.5rem; }
+.contact-form .form-row-2 { row-gap: 0; }
+.contact-form .form-consent { margin-bottom: 0; }
+.contact-form select { padding-right: 2.75rem; text-overflow: ellipsis; }
+.contact-form textarea { line-height: 1.5; }
+.form-message:empty { margin: 0; padding: 0; }
+.contact-method { align-items: center; }
+.contact-method-text { gap: 0; line-height: 1.5; }
+
+/* Voettekst: onderste regel op één lijn, links ruim genoeg om aan te tikken */
+.footer-bottom p { margin: 0; }
+.footer-nav ul { gap: 0; }
+.footer-nav li { line-height: 1.5; padding: 0.3rem 0; }
+.footer-nav li a { display: inline-block; padding: 0.3rem 0; margin: -0.3rem 0; }
+.footer-links a { padding: 0.6rem 0; }
+
+/* Groter aantikvlak zonder dat het er anders uitziet */
+.service-flip-btn, .practice-map-link, .slider-btn { position: relative; }
+.service-flip-btn::after, .practice-map-link::after { content: ""; position: absolute; inset: -13px -10px; }
+.slider-btn::after { content: ""; position: absolute; inset: -2px; }
+
+@media (max-width: 639px) {
+    .footer-bottom { text-align: left; }
+}
+
+@media (max-width: 768px) {
+    .services, .about, .practice, .testimonials { padding-block: 5rem; }
+    .section-header { margin-bottom: 2.5rem; }
+    .services-grid, .practice-grid, .testimonials-grid { gap: 1.25rem; }
+    .practice-card, .testimonial { padding: 1.75rem 1.5rem; }
+    .contact-container { gap: 1.25rem; }
+    .contact-form { padding: 1.75rem 1.5rem; }
+    .hero-card-1 { left: -12px; }
+    .hero-card-2 { right: -12px; }
+    .footer { padding-top: 4rem; }
+}
+
+/* Zwevende knop: onzichtbaar = ook niet aanklikbaar (hij lag over de verzendknop) */
+.floating-cta { visibility: hidden; transition: transform var(--transition-base), opacity var(--transition-base), box-shadow var(--transition-base), visibility var(--transition-base); }
+.floating-cta.visible { visibility: visible; }
+
+/* Privacyverklaring */
+.consent-label a { color: var(--color-primary-ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.legal { padding: 9rem 0 6rem; }
+.legal-card { max-width: 52rem; margin-inline: auto; padding: 3.5rem; background: var(--glass-strong); border-radius: 28px; box-shadow: var(--glass-edge), var(--glass-shadow); }
+.legal h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 0.75rem; }
+.legal h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+.legal p, .legal li { max-width: 65ch; color: var(--color-text-light); line-height: 1.7; text-wrap: pretty; }
+.legal p + p, .legal ul + p, .legal p + ul { margin-top: 0.75rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal li + li { margin-top: 0.4rem; }
+.legal strong { color: var(--color-text); font-weight: 500; }
+.legal a:not(.btn) { color: var(--color-primary-ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.legal .btn { margin-top: 2.5rem; }
+@media (max-width: 768px) {
+    .legal { padding: 7rem 0 4rem; }
+    .legal-card { padding: 2rem 1.5rem; }
+}
+
+/* ==========================================================================
+   VENSTER BIJ "MEER INFO" op pc — de kaart groeit open (js/main.js); op gsm draait de kaart om
+   ========================================================================== */
+.treatment {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(1080px, calc(100vw - 80px));
+    height: min(600px, calc(100dvh - 60px));
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-radius: 30px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    color: var(--color-text);
+    background: #FBF9F8;
+    box-shadow: 0 40px 100px -30px rgba(70, 40, 44, 0.55);
+}
+.treatment[open] { display: grid; grid-template-columns: 46% minmax(0, 1fr); }
+
+/* De pagina erachter wordt vaag; alleen de doorzichtigheid beweegt, dat blijft vloeiend */
+.treatment::backdrop {
+    background: rgba(104, 74, 77, 0.30);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    backdrop-filter: blur(18px) saturate(1.15);
+    animation: treatment-dim 0.45s ease both;
+}
+.treatment.is-closing::backdrop { animation: treatment-undim 0.34s ease both; }
+@keyframes treatment-dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes treatment-undim { from { opacity: 1; } to { opacity: 0; } }
+
+.treatment-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-text);
+    cursor: pointer;
+    box-shadow: 0 4px 14px -4px rgba(61, 45, 47, 0.35);
+    transition: background-color 0.2s ease;
+}
+.treatment-close:hover { background: #F4E4DD; }
+.treatment-close svg, .treatment-nav svg { width: 20px; height: 20px; flex: none; }
+
+.treatment-side { display: flex; flex-direction: column; min-height: 0; background: #F1DDD5; }
+.treatment-photo { flex: 1; min-height: 0; position: relative; overflow: hidden; border-radius: 0 0 90px 0; }
+.treatment-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.treatment-for { padding: 24px 36px 22px; }
+.treatment-for h3 { font-size: 1.06rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+.treatment-for ul { list-style: none; margin: 0; padding: 0; }
+.treatment-for li { display: flex; align-items: center; gap: 0.8rem; padding: 0.62rem 0; border-top: 1px solid rgba(61, 57, 53, 0.13); }
+.treatment-for li::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 12px;
+    background: #C07F80;
+    clip-path: path("M4.5 0C3.6 2.4 0 5 0 7.8a4.5 4.2 0 0 0 9 0C9 5 5.4 2.4 4.5 0Z");   /* de druppel uit het logo */
+}
+
+.treatment-body { display: flex; flex-direction: column; min-width: 0; padding: 58px 60px 30px; overflow-y: auto; overflow-x: hidden; }
+.treatment-body h2 { font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.1; margin: 0 0 1rem; padding-right: 30px; }
+.treatment-body p { max-width: 42ch; line-height: 1.65; color: var(--color-text-light); }
+.treatment-text { font-size: 1.16rem; margin: 0 0 1.1rem; }
+.treatment-note { margin: 0 0 2rem; }
+.treatment-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; }
+.treatment-call { color: var(--color-primary-ink); font-weight: 500; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.treatment-nav { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; gap: 1rem; }
+.treatment-nav button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--color-text-light);
+    text-align: left;
+    cursor: pointer;
+}
+.treatment-nav button:hover { color: var(--color-primary-ink); }
+.treatment :focus-visible { outline: 2px solid var(--color-primary-ink); outline-offset: 3px; border-radius: 6px; }
+.treatment .btn:focus-visible { border-radius: var(--radius-full); }
+.treatment .treatment-close:focus-visible { border-radius: 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+    .treatment::backdrop, .treatment.is-closing::backdrop { animation: none; }
+}
+
+/* ==========================================================================
+   VERSTUURD — formulier wordt een brief, gaat in een envelop en vliegt weg (js/main.js)
+   ========================================================================== */
+.contact-form { position: relative; }
+.contact-form.is-away { display: grid; place-items: center; }
+.contact-form.is-away > :not(.sent) { display: none; }
+
+.mail-fly { position: fixed; inset: 0; z-index: 1200; overflow: hidden; pointer-events: none; }
+.mail-env { position: absolute; will-change: transform; }
+.mail-back, .mail-front, .mail-flap { position: absolute; inset: 0; opacity: 0; }
+.mail-back { z-index: 1; border-radius: 12px; background: #C99792; box-shadow: 0 30px 50px -22px rgba(50, 28, 32, 0.55); }
+.mail-flap { z-index: 1; bottom: 38%; transform-origin: 50% 0; background: #C99792; clip-path: polygon(1.5% 0, 98.5% 0, 53% 96%, 50% 100%, 47% 96%); }
+.mail-paper { position: absolute; z-index: 2; perspective: 1600px; }
+.mail-front {
+    z-index: 4;
+    border-radius: 12px;
+    background:
+        linear-gradient(to top right, transparent 49.8%, rgba(126, 84, 88, 0.16) 50%, transparent 50.6%) 0 100% / 50% 62% no-repeat,
+        linear-gradient(to top left, transparent 49.8%, rgba(126, 84, 88, 0.16) 50%, transparent 50.6%) 100% 100% / 50% 62% no-repeat,
+        #F0D5CB;
+    clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 97%, 98% 100%, 2% 100%, 0 97%);
+}
+.mail-seal {
+    position: absolute;
+    z-index: 6;
+    left: calc(50% - 25px);
+    top: calc(60% - 25px);
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #FBEDE7;
+    background: radial-gradient(circle at 35% 30%, #A8757A, #7E5458 70%);
+    box-shadow: 0 5px 12px -4px rgba(60, 30, 34, 0.6), inset 0 0 0 3px rgba(255, 255, 255, 0.14);
+    opacity: 0;
+}
+.mail-seal svg { width: 26px; height: 26px; }
+.mail-strip { position: absolute; left: 0; width: 100%; transform-style: preserve-3d; }
+.mail-side { position: absolute; inset: 0; overflow: hidden; background: #FDFAF8; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.mail-strip:first-child .mail-side { border-radius: 28px 28px 0 0; }
+.mail-strip:last-child .mail-side { border-radius: 0 0 28px 28px; }
+.mail-reverse { transform: rotateX(180deg); background: linear-gradient(#F7EEE9, #FFFDFB); box-shadow: inset 0 0 0 1px rgba(126, 84, 88, 0.10); }
+.mail-strip:first-child .mail-reverse { border-radius: 0 0 28px 28px; }
+.mail-strip:last-child .mail-reverse { border-radius: 28px 28px 0 0; }
+.mail-side .contact-form { position: absolute; left: 0; margin: 0; background: none; box-shadow: none; }
+.mail-drops i { position: absolute; width: 18px; height: 18px; color: #C07F80; opacity: 0; }
+.mail-drops svg { width: 100%; height: 100%; display: block; }
+
+.sent { display: flex; flex-direction: column; align-items: center; max-width: 40ch; text-align: center; }
+.sent > * { animation: sent-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sent > :nth-child(2) { animation-delay: 0.12s; }
+.sent > :nth-child(3) { animation-delay: 0.20s; }
+.sent > :nth-child(n + 4) { animation-delay: 0.28s; }
+.sent-icon { width: 96px; height: 96px; }
+.sent-check { stroke-dasharray: 1; animation: sent-draw 0.5s 0.25s ease-out both; }
+.sent h3 { font-size: 2.1rem; font-weight: 500; letter-spacing: -0.028em; line-height: 1.15; margin: 1.2rem 0 0.8rem; outline: none; }
+.sent p { margin: 0 0 0.9rem; line-height: 1.6; color: #57514D; }
+.sent .sent-mail { font-size: 1.12rem; color: var(--color-text); }
+.sent strong { font-weight: 500; overflow-wrap: anywhere; }
+.sent-again { min-height: 44px; margin-top: 0.4rem; padding: 0 0.5rem; border: 0; background: none; font: inherit; font-weight: 500; color: var(--color-primary-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+@keyframes sent-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sent-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sent > *, .sent-check { animation: none; } }

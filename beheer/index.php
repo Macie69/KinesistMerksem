@@ -9,16 +9,24 @@ declare(strict_types=1);
 define('MPHYSIO', true);
 require __DIR__ . '/../api/bootstrap.php';
 
+const MAX_POGINGEN = 5;        // foute wachtwoorden per kwartier
+const MAX_STIL     = 30 * 60;  // na 30 minuten niets doen: opnieuw inloggen
+const MAX_SESSIE   = 12 * 3600;
+
+ini_set('session.use_strict_mode', '1'); // geen sessienummers aanvaarden die wij niet zelf gaven
+session_name('mp_beheer');
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => '/beheer/',
-    'secure'   => !empty($_SERVER['HTTPS']),
+    'secure'   => ($_SERVER['HTTPS'] ?? 'off') !== 'off' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https',
     'httponly' => true,
     'samesite' => 'Strict',
 ]);
 session_start();
 
 header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
 header('X-Robots-Tag: noindex, nofollow');
 
 $fout = '';
@@ -32,19 +40,31 @@ if (isset($_GET['uitloggen'])) {
     exit;
 }
 
+// ---------- Verlopen sessie ----------
+if (!empty($_SESSION['ingelogd'])
+    && (time() - ($_SESSION['laatst'] ?? 0) > MAX_STIL || time() - ($_SESSION['sinds'] ?? 0) > MAX_SESSIE)) {
+    $_SESSION = [];
+    session_regenerate_id(true);
+    $fout = 'U bent automatisch uitgelogd. Log opnieuw in.';
+}
+
 // ---------- Inloggen ----------
 if (empty($_SESSION['ingelogd'])) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wachtwoord'])) {
-        if ($wachtwoord === '' || str_len($wachtwoord) < 8) {
+        if ($wachtwoord === '' || str_len($wachtwoord) < 12) {
             $fout = 'Er is nog geen (sterk genoeg) wachtwoord ingesteld in api/config.php.';
-        } elseif (hash_equals($wachtwoord, (string) $_POST['wachtwoord'])) {
+        } elseif (!poging_toegestaan()) {
+            http_response_code(429);
+            $fout = 'Te veel pogingen. Probeer het over 15 minuten opnieuw.';
+        } elseif (hash_equals(hash('sha256', $wachtwoord), hash('sha256', post('wachtwoord')))) {
+            db()->prepare('DELETE FROM inlogpogingen WHERE ip_hash = ?')->execute([ip_hash()]);
             session_regenerate_id(true);
             $_SESSION['ingelogd'] = true;
+            $_SESSION['sinds'] = $_SESSION['laatst'] = time();
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
             header('Location: ./');
             exit;
         } else {
-            sleep(2); // vertraagt het raden van wachtwoorden
             $fout = 'Onjuist wachtwoord.';
         }
     }
@@ -52,17 +72,18 @@ if (empty($_SESSION['ingelogd'])) {
     exit;
 }
 
+$_SESSION['laatst'] = time();
 $csrf = $_SESSION['csrf'];
 $pdo = db();
 
 // ---------- Acties ----------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!hash_equals($csrf, (string) ($_POST['csrf'] ?? ''))) {
+    if (!hash_equals($csrf, post('csrf'))) {
         http_response_code(403);
         exit('Ongeldige sessie. Vernieuw de pagina.');
     }
-    $id = (int) ($_POST['id'] ?? 0);
-    $actie = $_POST['actie'] ?? '';
+    $id = (int) post('id');
+    $actie = post('actie');
 
     if ($actie === 'afgehandeld') {
         $pdo->prepare("UPDATE aanvragen SET status = 'afgehandeld' WHERE id = ?")->execute([$id]);
@@ -81,10 +102,10 @@ if (isset($_GET['export'])) {
     header('Content-Disposition: attachment; filename="aanvragen-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF"); // zodat Excel de accenten goed toont
-    fputcsv($out, ['ID', 'Datum', 'Naam', 'E-mail', 'Telefoon', 'Behandeling', 'Voorkeursdatum', 'Taal', 'Status', 'Bericht'], ';');
+    fputcsv($out, ['ID', 'Datum', 'Naam', 'E-mail', 'Telefoon', 'Behandeling', 'Voorkeursdatum', 'Taal', 'Status', 'Bericht'], ';', '"', '');
     foreach ($pdo->query('SELECT * FROM aanvragen ORDER BY id DESC') as $r) {
-        fputcsv($out, [$r['id'], $r['aangemaakt_op'], $r['naam'], $r['email'], $r['telefoon'], $r['behandeling'],
-            $r['voorkeursdatum'], $r['taal'], $r['status'], $r['bericht']], ';');
+        fputcsv($out, array_map('csv_veilig', [$r['id'], $r['aangemaakt_op'], $r['naam'], $r['email'], $r['telefoon'],
+            $r['behandeling'], $r['voorkeursdatum'], $r['taal'], $r['status'], $r['bericht']]), ';', '"', '');
     }
     exit;
 }
@@ -108,7 +129,7 @@ pagina_kop('Aanvragen');
 <header class="top">
     <div>
         <h1>Aanvragen</h1>
-        <p class="sub">Contactformulier kinesistmerksem.com</p>
+        <p class="sub">Contactformulier kinesistmerksem.com · na 1 jaar automatisch gewist, verwijder dan ook de mails</p>
     </div>
     <div class="top-acties">
         <a class="knop licht" href="?export=1">Exporteer CSV</a>
@@ -141,9 +162,9 @@ pagina_kop('Aanvragen');
         </div>
 
         <dl>
-            <dt>E-mail</dt><dd><a href="mailto:<?= h($r['email']) ?>"><?= h($r['email']) ?></a></dd>
+            <dt>E-mail</dt><dd><a href="mailto:<?= h(rawurlencode($r['email'])) ?>"><?= h($r['email']) ?></a></dd>
             <dt>Telefoon</dt><dd><?= $r['telefoon'] ? '<a href="tel:' . h(preg_replace('/\s+/', '', $r['telefoon'])) . '">' . h($r['telefoon']) . '</a>' : '–' ?></dd>
-            <dt>Voorkeur</dt><dd><?= $r['voorkeursdatum'] ? h(date('d/m/Y', strtotime($r['voorkeursdatum']))) : '–' ?></dd>
+            <?php if ($r['voorkeursdatum']): ?><dt>Voorkeur</dt><dd><?= h(date('d/m/Y', strtotime($r['voorkeursdatum']))) ?></dd><?php endif; ?>
         </dl>
         <?php if ($r['bericht']): ?><p class="bericht"><?= nl2br(h($r['bericht'])) ?></p><?php endif; ?>
 
@@ -157,7 +178,7 @@ pagina_kop('Aanvragen');
                     <button name="actie" value="afgehandeld" class="knop">✓ Afgehandeld</button>
                 <?php endif; ?>
                 <button name="actie" value="verwijder" class="knop gevaar"
-                        onclick="return confirm('Deze aanvraag definitief verwijderen?')">Verwijderen</button>
+                        data-bevestig="Deze aanvraag definitief verwijderen?">Verwijderen</button>
             </form>
         </div>
     </article>
@@ -166,6 +187,29 @@ pagina_kop('Aanvragen');
 pagina_voet();
 
 // ======================= Weergave-hulpfuncties =======================
+
+/** Telt een inlogpoging mee; false als dit adres er te veel deed in het laatste kwartier. */
+function poging_toegestaan(): bool
+{
+    $pdo = db();
+    $pdo->exec('BEGIN IMMEDIATE'); // ook gelijktijdige pogingen tellen mee
+    $pdo->prepare('DELETE FROM inlogpogingen WHERE tijd < ?')->execute([time() - 900]);
+    $stmt = $pdo->prepare('SELECT COUNT(*) FROM inlogpogingen WHERE ip_hash = ?');
+    $stmt->execute([ip_hash()]);
+    $mag = (int) $stmt->fetchColumn() < MAX_POGINGEN;
+    if ($mag) {
+        $pdo->prepare('INSERT INTO inlogpogingen (ip_hash, tijd) VALUES (?, ?)')->execute([ip_hash(), time()]);
+    }
+    $pdo->exec('COMMIT');
+    return $mag;
+}
+
+/** Excel voert tekst die met = + - @ begint uit als formule; een ' ervoor voorkomt dat. Telefoonnummers mogen wel. */
+function csv_veilig(mixed $waarde): string
+{
+    $waarde = (string) $waarde;
+    return preg_match('/^\s*[=+\-@]/', $waarde) && !preg_match('/^\+[0-9 ().\/-]+$/', $waarde) ? "'" . $waarde : $waarde;
+}
 
 function toon_login(string $fout): void
 {
@@ -192,6 +236,9 @@ function pagina_kop(string $titel): void
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title><?= h($titel) ?> · M-Physio Care</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <style>
         :root { --p:#BB8588; --pd:#9A6B6E; --pl:#F5E6E0; --bg:#F8F5F2; --t:#2D2D2D; --m:#777; }
         * { box-sizing: border-box; }
@@ -243,5 +290,5 @@ function pagina_kop(string $titel): void
 
 function pagina_voet(): void
 {
-    echo "</main></body></html>";
+    echo '</main><script src="/js/beheer.js"></script></body></html>';
 }

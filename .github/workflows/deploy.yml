@@ -14,6 +14,10 @@ on:
     branches: [main]
   workflow_dispatch: # handmatig starten via het tabblad "Actions"
 
+# Deze workflow mag de code alleen lezen
+permissions:
+  contents: read
+
 concurrency:
   group: publiceren
   cancel-in-progress: false
@@ -42,11 +46,13 @@ jobs:
         run: python3 .github/scripts/maak_config.py
 
       - name: Uploaden naar Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        # Vastgezet op één exacte versie: deze actie krijgt het FTP-wachtwoord te zien
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps # versleuteld: config.php bevat de wachtwoorden
           # Het FTP-account wijst al naar public_html, dus uploaden naar de hoofdmap
           server-dir: ./
           exclude: |
@@ -55,5 +61,6 @@ jobs:
             .github/**
             .vscode/**
             .devcontainer/**
+            tests/**
             README.md
             data/aanvragen.sqlite*

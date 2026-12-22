@@ -3,11 +3,18 @@
  * Router voor de PHP-testserver in Codespaces.
  * Bootst de .htaccess-regels van Hostinger na: nette URL's en afgeschermde mappen.
  */
-$pad = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
+$pad = preg_replace('#/+#', '/', '/' . rawurldecode(strtok($_SERVER['REQUEST_URI'], '?') ?: '/'));
+
+// Beveiligingsheaders uit .htaccess overnemen, zodat je lokaal hetzelfde test als online
+preg_match_all('/^\s*Header set (\S+) "(.*)"\s*$/m', (string) file_get_contents(__DIR__ . '/../.htaccess'), $regels, PREG_SET_ORDER);
+foreach ($regels as [, $naam, $waarde]) {
+    header("$naam: $waarde");
+}
+header_remove('X-Powered-By');
 
 // Afgeschermde bestanden en mappen (net als op de echte server)
-if (preg_match('#^/(data/|api/lib/|\.git|\.devcontainer/|\.github/)#', $pad)
-    || preg_match('#^/api/(bootstrap|config|config\.example|mails)\.php$#', $pad)) {
+if (preg_match('#/\.|^/(data|api/lib)(/|$)|\.(sqlite|sqlite-wal|sqlite-shm|md|log)$#i', $pad)
+    || preg_match('#^/api/(bootstrap|config|config\.example|mails)\.php#i', $pad)) {
     http_response_code(403);
     exit('403 – Geen toegang');
 }
@@ -42,6 +49,13 @@ if ($pad === '/beheer' || $pad === '/beheer/') {
     chdir(__DIR__ . '/../beheer');
     require __DIR__ . '/../beheer/index.php';
     return true;
+}
+
+// Pagina's zelf versturen: anders krijgen ze de headers hierboven niet mee
+if (preg_match('#^/(nl|pl)/([a-z]+/)?$#', $pad) && is_file(__DIR__ . '/..' . $pad . 'index.html')) {
+    header('Content-Type: text/html; charset=utf-8');
+    readfile(__DIR__ . '/..' . $pad . 'index.html');
+    exit;
 }
 
 return false; // gewone bestanden (html, css, js, img, api/contact.php) zelf laten serveren

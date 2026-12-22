@@ -17,6 +17,11 @@ require __DIR__ . '/lib/PHPMailer/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 
+// Fouten wel loggen, nooit aan bezoekers tonen (die verraden mappen en code)
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+header_remove('X-Powered-By');
+
 date_default_timezone_set('Europe/Brussels');
 
 function config(): array
@@ -27,7 +32,8 @@ function config(): array
         if (!is_file($file)) {
             http_response_code(500);
             header('Content-Type: text/plain; charset=utf-8');
-            exit('config.php ontbreekt. Kopieer api/config.example.php naar api/config.php en vul het in.');
+            error_log('M-Physio: config.php ontbreekt. Kopieer api/config.example.php naar api/config.php en vul het in.');
+            exit('De website is nog niet volledig ingesteld.');
         }
         $config = require $file;
     }
@@ -70,15 +76,46 @@ function db(): PDO
     )
     SQL);
     $pdo->exec('CREATE INDEX IF NOT EXISTS idx_ip_tijd ON aanvragen (ip_hash, aangemaakt_op)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS inlogpogingen (ip_hash TEXT NOT NULL, tijd INTEGER NOT NULL)');
+    opruimen($pdo);
 
     return $pdo;
+}
+
+/**
+ * Bewaartermijn uit de privacyverklaring (/nl/privacy/ en /pl/prywatnosc/): aanvragen verdwijnen na 1 jaar,
+ * de IP-code na 1 dag. Verander je de termijn hier, pas dan ook die twee pagina's aan.
+ */
+function opruimen(PDO $pdo): void
+{
+    $pdo->exec('PRAGMA secure_delete = ON'); // gewiste gegevens ook echt uit het bestand halen
+    $pdo->prepare('DELETE FROM aanvragen WHERE aangemaakt_op < ?')->execute([date('Y-m-d H:i:s', strtotime('-1 year'))]);
+    $pdo->prepare('UPDATE aanvragen SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND aangemaakt_op < ?')
+        ->execute([date('Y-m-d H:i:s', time() - 86400)]);
+    $pdo->prepare('DELETE FROM inlogpogingen WHERE tijd < ?')->execute([time() - 86400]);
 }
 
 /** IP-adres gehasht opslaan (privacy/GDPR): alleen bruikbaar voor spambeperking. */
 function ip_hash(): string
 {
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    // Een IPv6-aansluiting heeft miljarden adressen: tel daarom per netwerk (/64), niet per adres
+    $bytes = @inet_pton($ip);
+    if ($bytes !== false && strlen($bytes) === 16) {
+        $ip = bin2hex(substr($bytes, 0, 8));
+    }
     return hash('sha256', $ip . '|' . config()['secret_salt']);
+}
+
+/** Tekstveld uit het formulier; een lijst (naam[]=...) telt als leeg. */
+function post(string $key): string
+{
+    $waarde = $_POST[$key] ?? '';
+    if (!is_string($waarde)) {
+        return '';
+    }
+    // Kapotte tekens vervangen, anders blijft het hele bericht leeg in de beheerpagina en de mail
+    return function_exists('mb_scrub') ? mb_scrub($waarde, 'UTF-8') : (preg_match('//u', $waarde) ? $waarde : '');
 }
 
 /** Tekstfuncties die ook werken als de mbstring-extensie ontbreekt. */
@@ -102,7 +139,7 @@ function utf8_decode_safe(string $s): string
 
 function h(?string $value): string
 {
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 /**

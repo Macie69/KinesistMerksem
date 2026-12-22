@@ -4,18 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>M-Physio Care | Kinesitherapie Merksem</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <link rel="canonical" href="https://kinesistmerksem.com/nl/">
     <link rel="alternate" hreflang="nl" href="https://kinesistmerksem.com/nl/">
     <link rel="alternate" hreflang="pl" href="https://kinesistmerksem.com/pl/">
     <!-- Reserve: als de server niet zelf doorstuurt, doet de browser het -->
-    <script>
-        (function () {
-            var keuze = (document.cookie.match(/(?:^|;\s*)mp_lang=(nl|pl)/) || [])[1];
-            var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-            var taal = keuze || (browser.toLowerCase().indexOf('pl') === 0 ? 'pl' : 'nl');
-            location.replace('/' + taal + '/');
-        })();
-    </script>
+    <script src="/js/taalkeuze.js"></script>
     <noscript><meta http-equiv="refresh" content="0; url=/nl/"></noscript>
 </head>
 <body style="font-family:Arial,sans-serif;text-align:center;padding:60px 20px;color:#3D3935;">
